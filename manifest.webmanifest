@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "MILITARY CALISTHENICS 48+",
+  "short_name": "MC 48+",
+  "description": "Programa personal de entrenamiento, movilidad, nutrición y seguimiento.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eaf2fb",
+  "theme_color": "#073f78",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
