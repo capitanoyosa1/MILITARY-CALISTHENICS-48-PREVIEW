@@ -111,3 +111,11 @@ Esta rama es de desarrollo. No se ha hecho merge a `main` ni se ha desplegado la
 - Commit del workflow: `c301c9e`.
 - Se consultaron las ejecuciones asociadas al commit y todavía no aparece una ejecución de tipo `push`; por tanto, el resultado de la prueba sigue **sin verificar**. No se declara PASS.
 - La prueba no modifica rutinas ni asigna imágenes. El despliegue de Pages sigue limitado a `main` en el workflow existente; no se ha publicado la rama de desarrollo.
+
+## Continuación — ajuste del disparador de Actions
+
+- Se amplió el disparador del workflow para que se ejecute con cada push a `premium-app-visual-redesign`, además de permitir ejecución manual. Así el commit de actualización del propio workflow debe poder disparar la comprobación sin depender de cambios en rutas concretas.
+- Commit del ajuste: `d12ecdf`.
+- Se consultaron las ejecuciones asociadas a ese commit mediante el endpoint de ejecuciones por SHA y evento `push`; la respuesta fue una lista vacía. No se puede confirmar si Actions omitió el evento, si el workflow aún no se activó o si existe otra restricción de ejecución. La prueba continúa **sin resultado**.
+- La consulta de la página web de Actions no está disponible mediante el conector actual. No se declara ejecución ni PASS.
+- No se han cambiado rutinas, cantidades, imágenes ni estado clínico de fichas.
