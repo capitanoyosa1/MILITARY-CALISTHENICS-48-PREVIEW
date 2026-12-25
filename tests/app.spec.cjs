@@ -20,6 +20,9 @@ test('14 · galería y 17 portadas fotográficas cargan correctamente', async ({
   );
   expect(new Set(gallery.map(x => x.src)).size).toBe(13);
   expect(gallery.every(x => x.alt.trim().length > 8)).toBeTruthy();
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobileLayout = await page.locator('.motivation-photos').evaluate(el => el.scrollWidth <= el.clientWidth);
+  expect(mobileLayout, 'La galería no debe desbordarse en móvil').toBeTruthy();
   await page.locator('img').evaluateAll(imgs => imgs.forEach(img => { img.loading = 'eager'; }));
   await page.waitForFunction(() => [...document.images].every(img => img.complete), null, { timeout: 30000 });
   const broken = await page.locator('img').evaluateAll(imgs =>
@@ -47,6 +50,13 @@ test('ficha personal: validación, cálculo y persistencia', async ({ page }) =>
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await page.locator('[data-new-key="datos"]').click();
   await page.locator('#pStart').fill('2026-01-01');
+  await page.locator('#pAge').fill('17');
+  await page.locator('#pWeight').fill('87');
+  await page.locator('#pHeight').fill('167');
+  await page.locator('#pWaist').fill('107');
+  await page.locator('#saveProfile').click();
+  await expect(page.locator('#profileStatus')).toContainText('fuera de rango');
+  expect(await page.evaluate(() => localStorage.getItem('mc48-profile-v2'))).toBeNull();
   await page.locator('#pAge').fill('48');
   await page.locator('#pWeight').fill('87');
   await page.locator('#pHeight').fill('167');
@@ -162,4 +172,65 @@ test('progreso refleja registros guardados y no genera errores', async ({ page }
   await expect(page.locator('#modalContent .metric').filter({ hasText: 'Días registrados' })).toContainText('1');
   await expect(page.locator('#modalContent')).toContainText('86.5');
   expect(pageErrors).toEqual([]);
+});
+
+
+test('respaldo JSON, restauración, exportación CSV e impresión', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.locator('#homeCoverButton').click();
+  await page.locator('[data-open-key="progreso"]').click();
+  await page.locator('#trackDate').fill('2026-01-01');
+  await page.locator('#trackWeight').fill('87');
+  await page.locator('#trackWaist').fill('107');
+  await page.locator('#trackEnergy').selectOption('4');
+  await page.locator('#trackPain').selectOption('3');
+  await page.locator('#trackSleep').fill('6');
+  await page.locator('#trackSitting').fill('8');
+  await page.locator('#trackNotes').fill('Registro de prueba para respaldo.');
+  await page.locator('#saveTrack').click();
+  await expect(page.locator('#trackStatus')).toContainText('guardado y verificado');
+  let saved = await page.evaluate(() => JSON.parse(localStorage.getItem('mc48-progress')));
+  expect(saved).toHaveLength(1);
+
+  const [csv] = await Promise.all([
+    page.waitForEvent('download'),
+    page.locator('#exportTrack').click()
+  ]);
+  expect(csv.suggestedFilename()).toContain('.csv');
+  await expect(page.locator('#exportStatus')).toContainText('CSV preparado');
+
+  const [backupFile] = await Promise.all([
+    page.waitForEvent('download'),
+    page.locator('#backupTrack').click()
+  ]);
+  expect(backupFile.suggestedFilename()).toContain('.json');
+  await expect(page.locator('#backupStatus')).toContainText('Copia de seguridad descargada');
+
+  const restore = {
+    app: 'MILITARY CALISTHENICS 48+',
+    formatVersion: 2,
+    recordCount: 1,
+    dailyChecks: {},
+    profile: {},
+    workdays: {},
+    medical: {},
+    weekNotes: {},
+    records: [{ date: '2026-01-02', weight: '86', waist: '106', energy: '4', pain: '2', leg: 'Igual que de costumbre', sleep: '7', sitting: '8', notes: 'Registro restaurado de prueba.' }]
+  };
+  await page.locator('#restoreTrackFile').setInputFiles({
+    name: 'respaldo-prueba.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(restore))
+  });
+  await page.locator('#restoreTrack').click();
+  await expect(page.locator('#restoreStatus')).toContainText('Restauración completada');
+  saved = await page.evaluate(() => JSON.parse(localStorage.getItem('mc48-progress')));
+  expect(saved.map(x => x.date).sort()).toEqual(['2026-01-01', '2026-01-02']);
+
+  const [popup] = await Promise.all([
+    page.waitForEvent('popup'),
+    page.locator('#printTrackSummary').click()
+  ]);
+  await expect(popup.locator('h1')).toContainText('Resumen de seguimiento');
+  await popup.close();
 });
