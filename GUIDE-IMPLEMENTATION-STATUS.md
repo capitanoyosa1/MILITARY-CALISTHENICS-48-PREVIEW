@@ -40,6 +40,16 @@ Cada ficha contiene campos separados para:
 
 La aplicación presenta estos apartados como pendientes cuando no hay contenido aprobado. La biblioteca dispone de búsqueda, detalle individual y resumen de avance. En la vista de cada día se añadió un contador dinámico de ilustraciones aprobadas frente al total de movimientos identificados para ese día; los días sin movimientos catalogados se identifican por separado.
 
+## Auditoría de imágenes existentes en la rama
+
+Se inspeccionó el árbol completo de archivos de `premium-app-visual-redesign` mediante el inventario recursivo de Git. Resultado: **no hay archivos de fotografías, ilustraciones o collages de ejercicios** en esta rama. Los únicos recursos visuales encontrados son `icons/icon.svg`; no representa ningún movimiento y no puede reutilizarse como guía de ejecución.
+
+Por tanto, en esta rama no se encontró una ruta de imagen existente que pueda asignarse a los 33 movimientos. Las propuestas visuales generadas durante la conversación no forman parte del repositorio y no se contabilizan como recursos disponibles ni integrados.
+
+## Regla de reutilización
+
+Antes de crear una imagen nueva, revisar el inventario de recursos existente. Si hay una imagen o collage aprobado que represente fielmente el mismo movimiento, reutilizar su ruta en todas las apariciones y mostrar debajo la dosis correspondiente al día. Crear un recurso nuevo únicamente cuando no exista uno adecuado. No reutilizar imágenes solo por parecido de nombre o categoría.
+
 ## Trabajo pendiente
 
 1. Obtener validación clínica individual de los movimientos y de su adecuación al usuario.
