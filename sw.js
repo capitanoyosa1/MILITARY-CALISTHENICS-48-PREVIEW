@@ -1,4 +1,4 @@
-const CACHE_NAME = "mc48-v14";
+const CACHE_NAME = "mc48-v15";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -30,7 +30,23 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
+  const approvedPhotoHosts = ["d1ldvf68ux039x.cloudfront.net"];
+  if (url.origin !== self.location.origin) {
+    if (!approvedPhotoHosts.includes(url.hostname)) return;
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match(request);
+      if (cached) return cached;
+      try {
+        const response = await fetch(request);
+        if (response && (response.ok || response.type === "opaque")) await cache.put(request, response.clone());
+        return response;
+      } catch (error) {
+        return (await cache.match(request)) || Response.error();
+      }
+    })());
+    return;
+  }
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
