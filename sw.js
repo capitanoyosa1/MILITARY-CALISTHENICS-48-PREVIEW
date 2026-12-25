@@ -1,4 +1,4 @@
-const CACHE_NAME = "mc48-v20";
+const CACHE_NAME = "mc48-v21";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -30,7 +30,7 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-  const approvedPhotoHosts = ["d1ldvf68ux039x.cloudfront.net"];
+  const approvedPhotoHosts = ["d1ldvf68ux039x.cloudfront.net", "d34w7g4gy10iej.cloudfront.net"];
   if (url.origin !== self.location.origin) {
     if (!approvedPhotoHosts.includes(url.hostname)) return;
     event.respondWith((async () => {
