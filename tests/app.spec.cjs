@@ -239,3 +239,42 @@ test('respaldo JSON, restauración, exportación CSV e impresión', async ({ pag
   await expect(popup.locator('h1')).toContainText('Resumen de seguimiento');
   await popup.close();
 });
+
+
+test('portada usa solo la franja superior, elimina mentalidad y abre días a pantalla completa', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.motivation-panel')).toHaveCount(0);
+  await expect(page.locator('#homeCoverButton img')).toHaveCount(1);
+  const hero = await page.locator('#homeCoverButton img').evaluate(el => ({
+    objectFit: getComputedStyle(el).objectFit,
+    objectPosition: getComputedStyle(el).objectPosition,
+    height: el.getBoundingClientRect().height
+  }));
+  expect(hero.objectFit).toBe('cover');
+  expect(hero.objectPosition).toContain('top');
+  expect(hero.height).toBeGreaterThan(100);
+
+  await page.locator('[data-new-key="datos"]').click();
+  await page.locator('#pStart').fill('2026-03-10');
+  await page.locator('#pAge').fill('48');
+  await page.locator('#pWeight').fill('87');
+  await page.locator('#pHeight').fill('167');
+  await page.locator('#pWaist').fill('107');
+  await page.locator('#pSex').selectOption('hombre');
+  await page.locator('#pActivity').selectOption({ index: 1 });
+  await page.locator('#saveProfile').click();
+  await page.locator('#close').click();
+
+  await page.locator('[data-new-key="recomendaciones"]').click();
+  await expect(page.locator('[data-day="1"]')).toContainText('martes, 10 de marzo de 2026');
+  await expect(page.locator('[data-day="84"]')).toContainText('lunes, 1 de junio de 2026');
+  await page.locator('[data-day="1"]').click();
+  await expect(page.locator('#modal')).toHaveClass(/day-screen/);
+  await expect(page.locator('.day-layout .day-panel')).toHaveCount(4);
+  await expect(page.locator('.day-layout')).toContainText('Menú del día');
+  await expect(page.locator('.day-layout')).toContainText('Alimentos o bebidas extras');
+  await expect(page.locator('.day-layout')).toContainText('Rutina física');
+  await expect(page.locator('.day-layout')).toContainText('Control diario');
+  await page.locator('[data-back="1"]').click();
+  await expect(page.locator('#modal')).not.toHaveClass(/day-screen/);
+});
