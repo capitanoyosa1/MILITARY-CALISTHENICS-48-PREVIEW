@@ -74,3 +74,12 @@ Para cada movimiento, obtener una descripción de ejecución aprobada por el pro
 - Rutas de imagen asignadas: 0.
 - Integraciones realizadas en esta fase: 0.
 - Rutinas y dosis modificadas: No.
+
+## Priorización basada en frecuencia de uso
+
+Se amplió la auditoría automatizada para que el próximo resultado PASS incluya, por cada ficha, el número de apariciones en rutinas, calentamientos y resistencia durante los 84 días. Esta tabla servirá para ordenar el trabajo de ilustración sin alterar las rutinas ni inferir la técnica de ejecución. La frecuencia de uso no constituye aprobación clínica ni visual.
+
+- Script actualizado: `tests/guide-mapping-audit.js`.
+- Commit: `953d8b6`.
+- Ejecución de Actions para este SHA: todavía no visible al consultar las ejecuciones asociadas al evento push.
+- La tabla de frecuencias queda pendiente de un resultado de CI que la publique en sus logs.
