@@ -127,3 +127,20 @@ Esta rama es de desarrollo. No se ha hecho merge a `main` ni se ha desplegado la
 - Commit: `2727137`.
 - Se consultó de nuevo GitHub Actions para ese SHA y evento `push`; no se devolvió ninguna ejecución. El test todavía no tiene resultado verificable (ni PASS ni FAIL).
 - No se modificó `routines-84.js`, el catálogo de ejercicios, dosis ni recursos visuales.
+
+## Auditoría automatizada de correspondencia — PASS
+
+- Ejecución confirmada en GitHub Actions: workflow `Audit 84-day guide mapping`, run `51844886274`, job `160283938074`.
+- Commit auditado: `b501dfd65911697194ae3cf942f60af093efb42a`.
+- Estado del workflow y del job: `completed / success`.
+- Resultado del script: **PASS**.
+- Días auditados: **84**.
+- Fichas del catálogo: **33**.
+- Fichas distintas utilizadas: **33**.
+- Ocurrencias de movimientos en rutinas: **412**.
+- Ocurrencias de calentamiento: **180**.
+- Ocurrencias de resistencia: **45**.
+- Días con calentamiento de recuperación: **24**.
+- Correspondencias sin resolver: **0**.
+- La prueba confirma la correspondencia textual entre los movimientos detectados en las rutinas y las fichas del catálogo. **No** valida la ejecución clínica, la exactitud de futuras ilustraciones ni la cobertura visual.
+- Estado visual permanece: 0 imágenes integradas, 0 aprobadas y 0 días con guía visual completa. No se modificaron las rutinas ni sus dosis.
