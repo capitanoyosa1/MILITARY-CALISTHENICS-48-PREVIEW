@@ -1,4 +1,4 @@
-const CACHE_NAME = "mc48-v23";
+const CACHE_NAME = "mc48-v24";
 const CORE_ASSETS = [
   "./",
   "./index.html",
