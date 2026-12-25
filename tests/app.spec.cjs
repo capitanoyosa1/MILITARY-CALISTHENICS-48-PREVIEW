@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('14 · galería y 17 portadas fotográficas cargan correctamente', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.motivation-photos figure')).toHaveCount(13);
   await expect(page.locator('#cards [data-new-key]')).toHaveCount(17);
   await expect(page.locator('#cards .card-image img')).toHaveCount(17);
@@ -31,7 +31,7 @@ test('14 · galería y 17 portadas fotográficas cargan correctamente', async ({
 test('17 · las 17 tarjetas abren su sección y el diálogo se puede cerrar', async ({ page }) => {
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   for (const key of cardKeys) {
     const card = page.locator('[data-new-key="' + key + '"]');
     await card.click();
@@ -44,7 +44,7 @@ test('17 · las 17 tarjetas abren su sección y el diálogo se puede cerrar', as
 });
 
 test('ficha personal: validación, cálculo y persistencia', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   await page.locator('[data-new-key="datos"]').click();
   await page.locator('#pStart').fill('2026-01-01');
   await page.locator('#pAge').fill('48');
@@ -64,7 +64,7 @@ test('ficha personal: validación, cálculo y persistencia', async ({ page }) =>
 });
 
 test('calendario 84 días, extra alimentario y control diario', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   await page.locator('[data-new-key="datos"]').click();
   await page.locator('#pStart').fill('2026-01-01');
   await page.locator('#pAge').fill('48');
@@ -99,7 +99,7 @@ test('calendario 84 días, extra alimentario y control diario', async ({ page })
 });
 
 test('las 12 semanas muestran días y guardan la medición semanal', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   await page.locator('[data-new-key="datos"]').click();
   await page.locator('#pStart').fill('2026-01-01');
   await page.locator('#pAge').fill('48');
@@ -131,7 +131,7 @@ test('las 12 semanas muestran días y guardan la medición semanal', async ({ pa
 });
 
 test('historial médico y jornada laboral guardan los datos', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   await page.locator('[data-new-key="consulta"]').click();
   await page.locator('#medicalLimits').fill('Solo registrar restricciones indicadas por el profesional.');
   await page.locator('#saveMedical').click();
@@ -151,7 +151,7 @@ test('historial médico y jornada laboral guardan los datos', async ({ page }) =
 test('progreso refleja registros guardados y no genera errores', async ({ page }) => {
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   await page.evaluate(() => {
     localStorage.setItem('mc48-profile-v2', JSON.stringify({ age:48, weight:87, height:167, waist:107, start:'2026-01-01' }));
     localStorage.setItem('mc48-weekly-v2', JSON.stringify([{ date:'2026-01-08', weight:'86.5', waist:'106', pain:'3' }]));
