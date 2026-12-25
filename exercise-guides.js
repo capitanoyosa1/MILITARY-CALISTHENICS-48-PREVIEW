@@ -8,6 +8,6 @@
 ["movilidad-suave-munecas","Movilidad suave de muñecas","Calentamiento"],
 ["movilidad-suave-codos","Movilidad suave de codos","Calentamiento"]];
   window.MC48_EXERCISE_GUIDES=entries.map(([id,name,category])=>({
-    id,name,category,image:null,imageAlt:null,steps:null,commonErrors:null,safetyNotes:null,clinicalReview:{status:"Pendiente",reviewer:null,reviewDate:null},status:"Pendiente de validación clínica e ilustración individual"
+    id,name,category,assetKey:id,image:null,imageAlt:null,steps:null,commonErrors:null,safetyNotes:null,reusePolicy:"Una sola imagen aprobada por movimiento; reutilizar esta misma ruta en todos los días y rutinas. La dosis diaria se muestra fuera de la imagen.",clinicalReview:{status:"Pendiente",reviewer:null,reviewDate:null},status:"Pendiente de validación clínica e ilustración individual"
   }));
 })();
