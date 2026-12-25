@@ -119,3 +119,11 @@ Esta rama es de desarrollo. No se ha hecho merge a `main` ni se ha desplegado la
 - Se consultaron las ejecuciones asociadas a ese commit mediante el endpoint de ejecuciones por SHA y evento `push`; la respuesta fue una lista vacía. No se puede confirmar si Actions omitió el evento, si el workflow aún no se activó o si existe otra restricción de ejecución. La prueba continúa **sin resultado**.
 - La consulta de la página web de Actions no está disponible mediante el conector actual. No se declara ejecución ni PASS.
 - No se han cambiado rutinas, cantidades, imágenes ni estado clínico de fichas.
+
+## Continuación — corrección preventiva del test de alias
+
+- Al revisar el script antes de considerar válida la auditoría, se detectó que la clave del alias de calentamiento `muñecas` no estaba normalizada igual que el texto de entrada. La normalización elimina diacríticos, por lo que la clave correcta es `munecas`.
+- Se corrigió el alias en `tests/guide-mapping-audit.js` para que el test resuelva de forma consistente “muñecas” tras la normalización Unicode.
+- Commit: `2727137`.
+- Se consultó de nuevo GitHub Actions para ese SHA y evento `push`; no se devolvió ninguna ejecución. El test todavía no tiene resultado verificable (ni PASS ni FAIL).
+- No se modificó `routines-84.js`, el catálogo de ejercicios, dosis ni recursos visuales.
