@@ -8,6 +8,6 @@
 ["movilidad-suave-munecas","Movilidad suave de muñecas","Calentamiento"],
 ["movilidad-suave-codos","Movilidad suave de codos","Calentamiento"]];
   window.MC48_EXERCISE_GUIDES=entries.map(([id,name,category])=>({
-    id,name,category,image:null,status:"Pendiente de validación clínica e ilustración individual"
+    id,name,category,image:null,imageAlt:null,steps:null,commonErrors:null,safetyNotes:null,clinicalReview:{status:"Pendiente",reviewer:null,reviewDate:null},status:"Pendiente de validación clínica e ilustración individual"
   }));
 })();
