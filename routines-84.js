@@ -106,5 +106,17 @@
     sections.push('<p><strong>Registro:</strong> anota repeticiones completadas, segundos, comodidad y cualquier síntoma. No entrenes hasta el agotamiento.</p>');
     return '<div class="routine-day"><p><strong>Etapa '+stage+' · Semana '+week+' · Día '+day+'</strong></p>'+sections.join('')+chart+'</div>';
   }
+  window.MC48_getDailyMetrics=function(day){
+    const week=Math.ceil(day/7),dow=(day-1)%7;
+    let mob,res=0,fun=[],mus=[];
+    const stage=week<=3?1:week<=6?2:week<=9?3:4;
+    if(week===1)mob=mobility[dow];
+    else if(week===2)mob=mobility2[dow];
+    else if(week===3)mob=mobility3[dow];
+    else if(week<=6){mob=base4[dow];res=resistance[week-4][dow];}
+    else{mob=base4[dow];res=resistance[2][dow];fun=functional[Math.min(week-7,2)][dow]||[];if(week>=10)mus=muscle[week-10][dow]||[];}
+    const sum=(items)=>items.reduce((total,item)=>{const matches=String(item).match(/\\d+/g)||[];return total+matches.reduce((a,b)=>a+Number(b),0)},0);
+    return {day,week,stage,mobility:sum(mob),resistance:res,functional:sum(fun),muscle:mus.length};
+  };
   window.MC48_renderRoutine=render;
 })();
