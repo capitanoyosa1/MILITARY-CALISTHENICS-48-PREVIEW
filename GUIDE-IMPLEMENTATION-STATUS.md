@@ -15,6 +15,20 @@ Rama: `premium-app-visual-redesign`
 
 La comprobación de correspondencia se hizo comparando los nombres extraídos de las listas de ejercicios y los nombres normalizados de calentamiento con el catálogo. Los días de recuperación no se contabilizaron como movimientos. El movimiento alterno de brazos sentado se incluyó como entrada de resistencia.
 
+## Cobertura visual por etapa
+
+Como todavía hay **0 imágenes aprobadas**, ningún día con movimientos puede considerarse completo en su guía visual. El control de cobertura queda así:
+
+| Etapa | Semanas | Días del programa | Días con guía visual completa |
+|---|---:|---:|---:|
+| 1 · Movilidad y coordinación | 1–3 | 1–21 | **0/21** |
+| 2 · Resistencia | 4–6 | 22–42 | **0/21** |
+| 3 · Fuerza | 7–9 | 43–63 | **0/21** |
+| 4 · Consolidación | 10–12 | 64–84 | **0/21** |
+| **Total** | **1–12** | **1–84** | **0/84** |
+
+Este total expresa días que aún no tienen cobertura visual completa; no significa que un día de recuperación deba llevar imágenes de ejercicios.
+
 ## Implementación disponible
 
 Cada ficha contiene campos separados para:
@@ -24,7 +38,7 @@ Cada ficha contiene campos separados para:
 - Observaciones de seguridad.
 - Estado, revisor y fecha de validación clínica.
 
-La aplicación presenta estos apartados como pendientes cuando no hay contenido aprobado. La biblioteca dispone de búsqueda, detalle individual y resumen de avance.
+La aplicación presenta estos apartados como pendientes cuando no hay contenido aprobado. La biblioteca dispone de búsqueda, detalle individual y resumen de avance. En la vista de cada día se añadió un contador dinámico de ilustraciones aprobadas frente al total de movimientos identificados para ese día; los días sin movimientos catalogados se identifican por separado.
 
 ## Trabajo pendiente
 
