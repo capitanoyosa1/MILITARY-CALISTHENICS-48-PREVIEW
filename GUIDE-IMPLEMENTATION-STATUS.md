@@ -104,3 +104,10 @@ Esta rama es de desarrollo. No se ha hecho merge a `main` ni se ha desplegado la
 - Commit de la prueba: `ae8ffcb`.
 - Verificación de estado: `routines-84.js` conserva SHA `ddfb2a7a16b6e53f69b41a6a18e500dc055d3287`; no se han modificado rutinas ni cantidades.
 - Imágenes disponibles en el árbol de la rama: **0**. Imágenes integradas y aprobadas: **0**.
+
+## Continuación — ejecución automatizada pendiente
+
+- Se añadió el workflow `.github/workflows/guide-mapping-audit.yml` para ejecutar `node tests/guide-mapping-audit.js` con Node.js 22 al cambiar los archivos de rutinas, catálogo o prueba en la rama de desarrollo, y también mediante ejecución manual.
+- Commit del workflow: `c301c9e`.
+- Se consultaron las ejecuciones asociadas al commit y todavía no aparece una ejecución de tipo `push`; por tanto, el resultado de la prueba sigue **sin verificar**. No se declara PASS.
+- La prueba no modifica rutinas ni asigna imágenes. El despliegue de Pages sigue limitado a `main` en el workflow existente; no se ha publicado la rama de desarrollo.
