@@ -70,3 +70,12 @@ Antes de crear una imagen nueva, revisar el inventario de recursos existente. Ca
 ## Restricciones de publicación
 
 Esta rama es de desarrollo. No se ha hecho merge a `main` ni se ha desplegado la nueva interfaz en GitHub Pages. El archivo `routines-84.js` conserva el SHA `ddfb2a7a16b6e53f69b41a6a18e500dc055d3287`.
+
+
+## Continuación — identidad exacta antes de alias
+
+- Se verificó que el catálogo distingue dos movimientos diferentes: `Elevación de puntas` (Trabajo muscular) y `Elevación de puntas de pies` (Fuerza funcional).
+- Se corrigió el emparejamiento para buscar primero el nombre exacto normalizado y aplicar alias solo cuando no exista coincidencia exacta. Así se evita asignar por error una futura imagen de un movimiento distinto.
+- Verificación de código: coincidencia exacta antes de alias, uso de la ficha central para la imagen y dosis diaria separada.
+- Estado visual sin cambios: 0 imágenes integradas y 0 aprobadas. No se alteraron las rutinas.
+- Commit de corrección: `c52154a`.
