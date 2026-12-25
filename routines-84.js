@@ -96,7 +96,7 @@
       sections.push('<h3>Trabajo muscular por grupos</h3>'+list(mus));
       sections.push('<h3>Espalda baja y estabilizadores profundos</h3><p>La selección de ejercicios específicos para esta zona debe quedar individualizada por el profesional que revise tu historial. No se prescriben hiperextensiones, planchas ni posiciones de suspensión del tronco.</p>');
     }
-    const sumDose=(items)=>items.reduce((total,item)=>{const matches=String(item).match(/\\d+/g)||[];return total+(matches.length?Number(matches[matches.length-1]):0)},0);
+    const sumDose=(items)=>items.reduce((total,item)=>{const matches=String(item).match(/\\d+/g)||[];return total+matches.reduce((sum,value)=>sum+Number(value),0)},0);
     const mobilityTotal=sumDose(mob);
     const functionalTotal=sumDose(fun);
     const muscleTotal=sumDose(mus);
