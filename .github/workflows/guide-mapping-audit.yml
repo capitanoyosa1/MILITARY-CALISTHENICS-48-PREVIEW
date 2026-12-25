@@ -2,11 +2,6 @@ name: Audit 84-day guide mapping
 on:
   push:
     branches: [premium-app-visual-redesign]
-    paths:
-      - 'routines-84.js'
-      - 'exercise-guides.js'
-      - 'tests/guide-mapping-audit.js'
-      - '.github/workflows/guide-mapping-audit.yml'
   workflow_dispatch:
 permissions:
   contents: read
