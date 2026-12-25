@@ -87,3 +87,11 @@ Esta rama es de desarrollo. No se ha hecho merge a `main` ni se ha desplegado la
 - Se volvió a leer el archivo desde la rama y se confirmó que la expresión corregida quedó guardada.
 - Commit: `c2579b9`.
 - Este cambio corrige la comparación de nombres; no incorpora imágenes, no aprueba fichas y no modifica las rutinas. Los totales visuales permanecen en **0 imágenes integradas y 0 aprobadas**.
+
+## Continuación — estado correcto en la biblioteca
+
+- Se detectó que la lista de la biblioteca mostraba el texto fijo «Ficha pendiente» incluso si una ficha llegara a tener imagen y aprobación clínica registradas.
+- Se cambió el rótulo para que derive del estado real de la ficha: «Guía visual aprobada» únicamente cuando existen ruta de imagen, estado aprobado y revisión clínica aprobada; en los demás casos muestra «Ficha pendiente de aprobación».
+- Se volvió a leer el archivo actualizado y se verificó la presencia de ambas etiquetas condicionales.
+- Commit: `49759c8`.
+- Estado actual del catálogo: 33 fichas, 0 imágenes integradas, 0 aprobadas. No se modificó `routines-84.js`.
