@@ -96,8 +96,15 @@
       sections.push('<h3>Trabajo muscular por grupos</h3>'+list(mus));
       sections.push('<h3>Espalda baja y estabilizadores profundos</h3><p>La selección de ejercicios específicos para esta zona debe quedar individualizada por el profesional que revise tu historial. No se prescriben hiperextensiones, planchas ni posiciones de suspensión del tronco.</p>');
     }
+    const sumDose=(items)=>items.reduce((total,item)=>{const matches=String(item).match(/\\d+/g)||[];return total+(matches.length?Number(matches[matches.length-1]):0)},0);
+    const mobilityTotal=sumDose(mob);
+    const functionalTotal=sumDose(fun);
+    const muscleTotal=sumDose(mus);
+    const chartRows=[['Movilidad y coordinación',mobilityTotal,'repeticiones indicadas'],...(stage>=2?[['Resistencia',res,'segundos']]:[]),...(stage>=3?[['Fuerza funcional',functionalTotal,'repeticiones indicadas']]:[]),...(stage>=4?[['Trabajo muscular',mus.length,'ejercicios indicados']]:[])];
+    const chartMax=Math.max(1,...chartRows.map(x=>x[1]));
+    const chart='<section class="day-achievement" aria-label="Carga programada para este día"><h3>Gráfica de trabajo programado para hoy</h3><p>La gráfica resume la cantidad indicada en la rutina; no representa resultados físicos ni ejercicios completados. Registra lo que realmente hiciste al terminar.</p>'+chartRows.map(([label,value,unit])=>'<div class="achievement-row"><div class="achievement-label"><strong>'+label+'</strong><span>'+value+' '+unit+'</span></div><div class="achievement-track"><span style="width:'+Math.round(value/chartMax*100)+'%"></span></div></div>').join('')+'</section>';
     sections.push('<p><strong>Registro:</strong> anota repeticiones completadas, segundos, comodidad y cualquier síntoma. No entrenes hasta el agotamiento.</p>');
-    return '<div class="routine-day"><p><strong>Etapa '+stage+' · Semana '+week+' · Día '+day+'</strong></p>'+sections.join('')+'</div>';
+    return '<div class="routine-day"><p><strong>Etapa '+stage+' · Semana '+week+' · Día '+day+'</strong></p>'+sections.join('')+chart+'</div>';
   }
   window.MC48_renderRoutine=render;
 })();
