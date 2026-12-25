@@ -144,3 +144,12 @@ Esta rama es de desarrollo. No se ha hecho merge a `main` ni se ha desplegado la
 - Correspondencias sin resolver: **0**.
 - La prueba confirma la correspondencia textual entre los movimientos detectados en las rutinas y las fichas del catálogo. **No** valida la ejecución clínica, la exactitud de futuras ilustraciones ni la cobertura visual.
 - Estado visual permanece: 0 imágenes integradas, 0 aprobadas y 0 días con guía visual completa. No se modificaron las rutinas ni sus dosis.
+
+## Auditoría de recursos visuales existentes — revisión del árbol completo
+
+- Se volvió a consultar el árbol Git recursivo de la rama `premium-app-visual-redesign`; GitHub devolvió `truncated=false` y **15 archivos** en total.
+- Archivos de imagen raster (PNG, JPG/JPEG, WEBP, GIF, AVIF, BMP y TIFF): **0**.
+- Archivos SVG: **1**, `icons/icon.svg`. Se abrió e inspeccionó su contenido: es un icono de aplicación con estrella y texto “48+”; no representa ningún ejercicio y no es apto como guía de movimiento.
+- Resultado de reutilización: no existe ningún recurso visual de ejercicio en el árbol actual que pueda asignarse a las 33 fichas.
+- No se creó ni incorporó ninguna imagen, no se modificó ninguna asignación y no se alteró ninguna rutina.
+- Esta comprobación cubre el árbol completo de esta rama, no otras ramas ni archivos externos al repositorio.
