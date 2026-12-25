@@ -20,7 +20,7 @@ const byName = new Map(catalog.map(item => [normalize(item.name), item]));
 const aliases = {
   'hombros': 'movilidad suave de hombros',
   'tobillos': 'movilidad suave de tobillos',
-  'muñecas': 'movilidad suave de muñecas',
+  'munecas': 'movilidad suave de munecas',
   'codos': 'movilidad suave de codos',
   'movilidad suave de hombros': 'movilidad suave de hombros'
 };
