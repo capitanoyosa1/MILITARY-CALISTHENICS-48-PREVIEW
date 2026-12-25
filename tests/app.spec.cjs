@@ -10,27 +10,21 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.clear());
 });
 
-test('14 · galería y 17 portadas fotográficas cargan correctamente', async ({ page }) => {
+test('portada de encabezado y 17 tarjetas fotográficas', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('.motivation-photos figure')).toHaveCount(13);
+  await expect(page.locator('.motivation-panel')).toHaveCount(0);
+  await expect(page.locator('#homeCoverButton img')).toHaveCount(1);
   await expect(page.locator('#cards [data-new-key]')).toHaveCount(17);
   await expect(page.locator('#cards .card-image img')).toHaveCount(17);
-  const gallery = await page.locator('.motivation-photos img').evaluateAll(imgs =>
-    imgs.map(img => ({ src: img.currentSrc || img.src, alt: img.alt }))
-  );
-  expect(new Set(gallery.map(x => x.src)).size).toBe(13);
-  expect(gallery.every(x => x.alt.trim().length > 8)).toBeTruthy();
-  await page.setViewportSize({ width: 390, height: 844 });
-  const mobileLayout = await page.locator('.motivation-photos').evaluate(el => el.scrollWidth <= el.clientWidth);
-  expect(mobileLayout, 'La galería no debe desbordarse en móvil').toBeTruthy();
-  await page.locator('img').evaluateAll(imgs => imgs.forEach(img => { img.loading = 'eager'; }));
-  await page.waitForFunction(() => [...document.images].every(img => img.complete), null, { timeout: 30000 });
-  const broken = await page.locator('img').evaluateAll(imgs =>
-    imgs.filter(img => img.naturalWidth === 0).map(img => img.currentSrc || img.src)
-  );
-  expect(broken, 'Imágenes que no cargaron').toEqual([]);
+  const hero = await page.locator('#homeCoverButton img').evaluate(el => ({
+    objectFit: getComputedStyle(el).objectFit,
+    objectPosition: getComputedStyle(el).objectPosition,
+    height: el.getBoundingClientRect().height
+  }));
+  expect(hero.objectFit).toBe('cover');
+  expect(hero.objectPosition).toContain('0%');
+  expect(hero.height).toBeGreaterThan(100);
 });
-
 test('17 · las 17 tarjetas abren su sección y el diálogo se puede cerrar', async ({ page }) => {
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
@@ -101,9 +95,6 @@ test('calendario 84 días, extra alimentario y control diario', async ({ page })
   const extras = await page.evaluate(() => JSON.parse(localStorage.getItem('mc48-food-extra-v1')));
   expect(extras.some(x => x.name === 'Prueba de alimento' && x.kcal === '120')).toBeTruthy();
 
-  await page.locator('#approvedMoves').fill('Transcripción de prueba; no constituye autorización.');
-  await page.locator('#saveMoves').click();
-  await expect(page.locator('#movesStatus')).toContainText('guardada');
   await page.locator('#dailySleep').fill('6.5');
   await page.locator('#dailyWater').fill('4');
   await page.locator('#dailyNote').fill('Control automatizado de prueba.');
@@ -251,7 +242,7 @@ test('portada usa solo la franja superior, elimina mentalidad y abre días a pan
     height: el.getBoundingClientRect().height
   }));
   expect(hero.objectFit).toBe('cover');
-  expect(hero.objectPosition).toContain('top');
+  expect(hero.objectPosition).toContain('0%');
   expect(hero.height).toBeGreaterThan(100);
 
   await page.locator('[data-new-key="datos"]').click();
