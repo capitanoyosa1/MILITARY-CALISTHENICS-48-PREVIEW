@@ -47,6 +47,8 @@ test('17 · las 17 tarjetas abren su sección y el diálogo se puede cerrar', as
 });
 
 test('ficha personal: validación, cálculo y persistencia', async ({ page }) => {
+  const pageErrors = [];
+  page.on('pageerror', error => pageErrors.push(error.message));
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await page.locator('[data-new-key="datos"]').click();
   await page.locator('#pStart').fill('2026-01-01');
@@ -54,11 +56,10 @@ test('ficha personal: validación, cálculo y persistencia', async ({ page }) =>
   await page.locator('#pWeight').fill('87');
   await page.locator('#pHeight').fill('167');
   await page.locator('#pWaist').fill('107');
-  const invalidProfileDialog = page.waitForEvent('dialog');
+  let invalidMessage = '';
+  page.once('dialog', async dialog => { invalidMessage = dialog.message(); await dialog.accept(); });
   await page.locator('#saveProfile').click();
-  const invalidDialog = await invalidProfileDialog;
-  expect(invalidDialog.message()).toContain('Revisa los datos');
-  await invalidDialog.accept();
+  expect(invalidMessage).toContain('Revisa los datos');
   expect(await page.evaluate(() => localStorage.getItem('mc48-profile-v2'))).toBeNull();
   await page.locator('#pAge').fill('48');
   await page.locator('#pWeight').fill('87');
@@ -74,6 +75,7 @@ test('ficha personal: validación, cálculo y persistencia', async ({ page }) =>
   expect(stored.start).toBe('2026-01-01');
   expect(stored.weight).toBe(87);
   expect(stored.height).toBe(167);
+  expect(pageErrors).toEqual([]);
 });
 
 test('calendario 84 días, extra alimentario y control diario', async ({ page }) => {
