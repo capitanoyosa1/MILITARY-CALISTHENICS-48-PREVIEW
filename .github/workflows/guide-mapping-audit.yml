@@ -1,0 +1,24 @@
+name: Audit 84-day guide mapping
+on:
+  push:
+    branches: [premium-app-visual-redesign]
+    paths:
+      - 'routines-84.js'
+      - 'exercise-guides.js'
+      - 'tests/guide-mapping-audit.js'
+      - '.github/workflows/guide-mapping-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mapping-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run 84-day mapping audit
+        run: node tests/guide-mapping-audit.js
