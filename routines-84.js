@@ -75,6 +75,7 @@
   function render(day){
     const week=Math.ceil(day/7),dow=(day-1)%7;
     let mob, res=0, fun=[], mus=[];
+    const stage=week<=3?1:week<=6?2:week<=9?3:4;
     if(week===1) mob=mobility[dow];
     else if(week===2) mob=mobility2[dow];
     else if(week===3) mob=mobility3[dow];
@@ -83,14 +84,20 @@
     const sections=[
       '<div class="warning"><strong>Borrador de rutina:</strong> contenido organizado para consulta y revisión. No sustituye una valoración individual. No inicies ni progreses ejercicios nuevos sin confirmar que son apropiados para tus antecedentes y síntomas. Detén cualquier movimiento que provoque dolor creciente o síntomas nuevos.</div>',
       '<h3>Calentamiento</h3><p>'+warm[dow]+'</p>',
-      '<h3>Movilidad, flexibilidad y coordinación</h3>'+list(mob),
-      '<h3>Resistencia</h3>'+(res?'<p>Movimiento alterno de brazos sentado: <strong>'+res+' segundos</strong>.</p>':'<p>Sin intervalo adicional de resistencia.</p>'),
-      '<h3>Fuerza funcional</h3>'+list(fun),
-      '<h3>Trabajo muscular por grupos</h3>'+list(mus),
-      '<h3>Espalda baja y estabilizadores profundos</h3><p>Prioridad del programa: multífidos, erectores espinales, transverso abdominal y oblicuos. La selección de ejercicios específicos queda pendiente de adaptación individual; no se prescriben hiperextensiones, planchas ni posiciones de suspensión del tronco.</p>',
-      '<p><strong>Registro:</strong> anota repeticiones completadas, segundos, comodidad y cualquier síntoma. No entrenes hasta el agotamiento.</p>'
+      '<h3>Movilidad, flexibilidad y coordinación</h3>'+list(mob)
     ];
-    return '<div class="routine-day"><p><strong>Semana '+week+' · Día '+day+'</strong></p>'+sections.join('')+'</div>';
+    if(stage>=2){
+      sections.push('<h3>Resistencia</h3>'+(res?'<p>Movimiento alterno de brazos sentado: <strong>'+res+' segundos</strong>.</p>':'<p>Día de recuperación: sin intervalo adicional de resistencia.</p>'));
+    }
+    if(stage>=3){
+      sections.push('<h3>Fuerza funcional</h3>'+list(fun));
+    }
+    if(stage>=4){
+      sections.push('<h3>Trabajo muscular por grupos</h3>'+list(mus));
+      sections.push('<h3>Espalda baja y estabilizadores profundos</h3><p>La selección de ejercicios específicos para esta zona debe quedar individualizada por el profesional que revise tu historial. No se prescriben hiperextensiones, planchas ni posiciones de suspensión del tronco.</p>');
+    }
+    sections.push('<p><strong>Registro:</strong> anota repeticiones completadas, segundos, comodidad y cualquier síntoma. No entrenes hasta el agotamiento.</p>');
+    return '<div class="routine-day"><p><strong>Etapa '+stage+' · Semana '+week+' · Día '+day+'</strong></p>'+sections.join('')+'</div>';
   }
   window.MC48_renderRoutine=render;
 })();
