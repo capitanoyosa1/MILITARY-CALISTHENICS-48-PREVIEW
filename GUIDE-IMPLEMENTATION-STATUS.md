@@ -95,3 +95,12 @@ Esta rama es de desarrollo. No se ha hecho merge a `main` ni se ha desplegado la
 - Se volvió a leer el archivo actualizado y se verificó la presencia de ambas etiquetas condicionales.
 - Commit: `49759c8`.
 - Estado actual del catálogo: 33 fichas, 0 imágenes integradas, 0 aprobadas. No se modificó `routines-84.js`.
+
+## Continuación — auditoría reproducible de los 84 días
+
+- Se volvió a consultar el árbol recursivo de la rama: el inventario está completo (`truncated=false`) y no contiene archivos de imagen `.png`, `.jpg`, `.jpeg`, `.webp`, `.gif` o `.avif`.
+- Se añadió `tests/guide-mapping-audit.js`, una prueba reproducible con Node.js que carga las rutinas y el catálogo, recorre los 84 días, comprueba nombres de ejercicios, calentamientos y resistencia, y protege la distinción entre «Elevación de puntas» y «Elevación de puntas de pies».
+- La prueba quedó guardada y se volvió a leer desde GitHub. **No se ha ejecutado en un entorno Node.js**, por lo que todavía no se declara PASS.
+- Commit de la prueba: `ae8ffcb`.
+- Verificación de estado: `routines-84.js` conserva SHA `ddfb2a7a16b6e53f69b41a6a18e500dc055d3287`; no se han modificado rutinas ni cantidades.
+- Imágenes disponibles en el árbol de la rama: **0**. Imágenes integradas y aprobadas: **0**.
