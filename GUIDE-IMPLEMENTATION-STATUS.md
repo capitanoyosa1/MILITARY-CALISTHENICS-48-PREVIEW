@@ -79,3 +79,11 @@ Esta rama es de desarrollo. No se ha hecho merge a `main` ni se ha desplegado la
 - Verificación de código: coincidencia exacta antes de alias, uso de la ficha central para la imagen y dosis diaria separada.
 - Estado visual sin cambios: 0 imágenes integradas y 0 aprobadas. No se alteraron las rutinas.
 - Commit de corrección: `c52154a`.
+
+## Continuación — corrección de normalización Unicode
+
+- En la revisión del emparejamiento se detectó que la expresión regular de normalización contenía barras invertidas duplicadas. Eso impedía eliminar de forma fiable los diacríticos combinados tras normalizar a NFD.
+- Se corrigió la expresión para eliminar el rango Unicode U+0300–U+036F y conservar el resto de caracteres antes de comparar nombres exactos y alias.
+- Se volvió a leer el archivo desde la rama y se confirmó que la expresión corregida quedó guardada.
+- Commit: `c2579b9`.
+- Este cambio corrige la comparación de nombres; no incorpora imágenes, no aprueba fichas y no modifica las rutinas. Los totales visuales permanecen en **0 imágenes integradas y 0 aprobadas**.
