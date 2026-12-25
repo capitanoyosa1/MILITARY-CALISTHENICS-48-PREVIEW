@@ -158,7 +158,8 @@ test('progreso refleja registros guardados y no genera errores', async ({ page }
     localStorage.setItem('mc48-daily-check-v1', JSON.stringify({ '2026-01-01': { sleep:'6.5', water:'4', note:'Prueba' } }));
   });
   await page.locator('[data-new-key="progreso"]').click();
-  await expect(page.locator('#modalContent')).toContainText('Comparación semanal');
+  await expect(page.locator('#modalTitle')).toContainText('Comparación semanal');
+  await expect(page.locator('#modalContent .metric').filter({ hasText: 'Días registrados' })).toContainText('1');
   await expect(page.locator('#modalContent')).toContainText('86.5');
   expect(pageErrors).toEqual([]);
 });
