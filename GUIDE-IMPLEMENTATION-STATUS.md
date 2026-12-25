@@ -48,7 +48,15 @@ Por tanto, en esta rama no se encontró una ruta de imagen existente que pueda a
 
 ## Regla de reutilización
 
-Antes de crear una imagen nueva, revisar el inventario de recursos existente. Si hay una imagen o collage aprobado que represente fielmente el mismo movimiento, reutilizar su ruta en todas las apariciones y mostrar debajo la dosis correspondiente al día. Crear un recurso nuevo únicamente cuando no exista uno adecuado. No reutilizar imágenes solo por parecido de nombre o categoría.
+Antes de crear una imagen nueva, revisar el inventario de recursos existente. Cada ficha tiene un `assetKey` estable (igual a su ID) y una política de reutilización: una sola imagen aprobada por movimiento. Si hay una imagen o collage aprobado que represente fielmente ese movimiento, asignar su ruta una sola vez a la ficha y reutilizarla en todas las apariciones, mostrando debajo la dosis correspondiente al día. Crear un recurso nuevo únicamente cuando no exista uno adecuado. No reutilizar imágenes solo por parecido de nombre o categoría.
+
+## Continuación — cambios verificados
+
+- `exercise-guides.js`: las 33 fichas incluyen `assetKey` estable y la política explícita de reutilización de una única imagen por movimiento.
+- `app-premium.html`: cada tarjeta separa el nombre, el recurso visual y la dosis diaria. La misma ficha central alimenta todas las apariciones del movimiento.
+- La imagen solo se muestra cuando el recurso tiene ruta y tanto el estado de la ficha como la revisión clínica están aprobados.
+- Estado real de recursos: siguen siendo **0 imágenes incorporadas y 0 aprobadas**. No se crearon copias ni se modificaron las rutinas.
+- Commits de esta continuación: `dc300f7` (dosis separada), `0ee7b5e` (clave de recurso reutilizable).
 
 ## Trabajo pendiente
 
