@@ -26,6 +26,7 @@ const aliases = {
 };
 const failures = [];
 const seen = new Set();
+const usage = new Map(catalog.map(item => [item.id, { id: item.id, name: item.name, category: item.category, routine: 0, warmup: 0, resistance: 0, total: 0 }]));
 let movementCards = 0, warmupCards = 0, resistanceCards = 0, recoveryDays = 0;
 
 function plain(html) { return html.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').trim(); }
@@ -36,7 +37,12 @@ function resolve(name) {
 function check(name, day, section) {
   const item = resolve(name);
   if (!item) failures.push('Día ' + day + ' · ' + section + ': "' + name + '" sin ficha');
-  else seen.add(item.id);
+  else {
+    seen.add(item.id);
+    const row = usage.get(item.id);
+    row[section === 'rutina' ? 'routine' : section === 'calentamiento' ? 'warmup' : 'resistance']++;
+    row.total++;
+  }
 }
 
 for (let day = 1; day <= 84; day++) {
@@ -88,5 +94,6 @@ console.log(JSON.stringify({
   resistanceOccurrences: resistanceCards,
   recoveryWarmupDays: recoveryDays,
   unmatched: failures.length,
+  usageByGuide: [...usage.values()].sort((a, b) => b.total - a.total || a.name.localeCompare(b.name)),
   note: 'Prueba de correspondencia textual; no valida la corrección clínica ni visual de imágenes.'
 }, null, 2));
