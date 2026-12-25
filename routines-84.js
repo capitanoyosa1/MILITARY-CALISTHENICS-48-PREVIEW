@@ -108,7 +108,7 @@
     else if(week===3)mob=mobility3[dow];
     else if(week<=6){mob=base4[dow];res=resistance[week-4][dow];}
     else{mob=base4[dow];res=resistance[2][dow];fun=functional[Math.min(week-7,2)][dow]||[];if(week>=10)mus=muscle[week-10][dow]||[];}
-    const sum=(items)=>items.reduce((total,item)=>{const matches=String(item).match(/\\d+/g)||[];return total+matches.reduce((a,b)=>a+Number(b),0)},0);
+    const sum=(items)=>items.reduce((total,item)=>{const matches=String(item).match(/\d+/g)||[];return total+matches.reduce((a,b)=>a+Number(b),0)},0);
     return {day,week,stage,mobility:sum(mob),resistance:res,functional:sum(fun),muscle:mus.length};
   };
   window.MC48_renderRoutine=render;
