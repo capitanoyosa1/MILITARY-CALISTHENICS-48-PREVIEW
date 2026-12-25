@@ -54,8 +54,11 @@ test('ficha personal: validación, cálculo y persistencia', async ({ page }) =>
   await page.locator('#pWeight').fill('87');
   await page.locator('#pHeight').fill('167');
   await page.locator('#pWaist').fill('107');
+  const invalidProfileDialog = page.waitForEvent('dialog');
   await page.locator('#saveProfile').click();
-  await expect(page.locator('#profileStatus')).toContainText('fuera de rango');
+  const invalidDialog = await invalidProfileDialog;
+  expect(invalidDialog.message()).toContain('Revisa los datos');
+  await invalidDialog.accept();
   expect(await page.evaluate(() => localStorage.getItem('mc48-profile-v2'))).toBeNull();
   await page.locator('#pAge').fill('48');
   await page.locator('#pWeight').fill('87');
