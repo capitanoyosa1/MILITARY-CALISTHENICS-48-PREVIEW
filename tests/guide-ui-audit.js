@@ -138,4 +138,34 @@ check('Las métricas de los 84 días conservan la etapa y unidades previstas', (
   assert.equal(metrics(64).stage, 4);
   assert.equal(metrics(84).stage, 4);
 });
+check('El contenido de rutina se activa en la etapa correcta y no aparece antes', () => {
+  const routines = fs.readFileSync(path.join(__dirname, '..', 'routines-84.js'), 'utf8');
+  const context = { window: {} };
+  vm.createContext(context);
+  vm.runInContext(routines, context);
+  const render = context.window.MC48_renderRoutine;
+  const day1 = render(1);
+  const day22 = render(22);
+  const day43 = render(43);
+  const day64 = render(64);
+  assert.doesNotMatch(day1, /<h3>Resistencia<\\/h3>/);
+  assert.doesNotMatch(day1, /<h3>Fuerza funcional<\\/h3>/);
+  assert.doesNotMatch(day1, /<h3>Trabajo muscular por grupos<\\/h3>/);
+  assert.match(day22, /<h3>Resistencia<\\/h3>/);
+  assert.doesNotMatch(day22, /<h3>Fuerza funcional<\\/h3>/);
+  assert.match(day43, /<h3>Resistencia<\\/h3>/);
+  assert.match(day43, /<h3>Fuerza funcional<\\/h3>/);
+  assert.doesNotMatch(day43, /<h3>Trabajo muscular por grupos<\\/h3>/);
+  assert.match(day64, /<h3>Trabajo muscular por grupos<\\/h3>/);
+});
+check('El selector y el calendario de 84 días llaman al mismo renderizador de día', () => {
+  assert.match(html, /select\.addEventListener\('change',\(\)=>show\(select\.value\)\)/);
+  assert.match(html, /data-calendar-day/);
+  assert.match(html, /const day=Number\(button\.dataset\.calendarDay\)[\s\S]*?show\(day\)/);
+  assert.match(html, /document\.getElementById\('openDay'\)\.addEventListener\('click',[\s\S]*?show\(select\.value\)/);
+});
+check('Los botones anterior y siguiente actualizan el día mediante la misma función', () => {
+  assert.match(html, /prevDay'[\s\S]*?show\(Math\.max\(1,Number\(select\.value\)-1\)\)/);
+  assert.match(html, /nextDay'[\s\S]*?show\(Math\.min\(84,Number\(select\.value\)\+1\)\)/);
+});
 process.stdout.write(JSON.stringify({ result: 'PASS', auditType: 'static-source-and-inline-js-syntax', checksPassed: checks.length, checks }, null, 2) + '\n');
