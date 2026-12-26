@@ -22,8 +22,8 @@ function load(store){
  const backup={format:'MC48_BACKUP',version:1,data:{'mc48-profile-v2':'{"weight":87}','mc48-weekly-v2':'[]'}};
  const store=makeStore({'mc48-profile-v2':'{"weight":90}'});
  const result=load(store).restoreText(JSON.stringify(backup));
- assert.deepEqual(result.added,['mc48-weekly-v2']);
- assert.deepEqual(result.skipped,['mc48-profile-v2']);
+ assert.equal(Array.from(result.added).join(','),'mc48-weekly-v2');
+ assert.equal(Array.from(result.skipped).join(','),'mc48-profile-v2');
  assert.equal(store.getItem('mc48-profile-v2'),'{"weight":90}');
  assert.equal(store.getItem('mc48-weekly-v2'),'[]');
 }
