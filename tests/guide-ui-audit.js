@@ -168,4 +168,12 @@ check('Los botones anterior y siguiente actualizan el día mediante la misma fun
   assert.match(html, /prevDay'[\s\S]*?show\(Math\.max\(1,Number\(select\.value\)-1\)\)/);
   assert.match(html, /nextDay'[\s\S]*?show\(Math\.min\(84,Number\(select\.value\)\+1\)\)/);
 });
+check('La sección Aviso oculta rutina, calendario y biblioteca para evitar vistas superpuestas', () => {
+  assert.match(html, /else if\(v==='notes'\)\{[\s\S]*?guideLibrary'[\s\S]*?classList\.add\('hidden'\)[\s\S]*?calendarView'[\s\S]*?classList\.add\('hidden'\)[\s\S]*?routine'[\s\S]*?classList\.add\('hidden'\)/);
+});
+check('El calendario identifica el día seleccionado con aria-pressed y actualiza el estado al cambiar de día', () => {
+  assert.match(html, /data-calendar-day[\s\S]*?aria-pressed=/);
+  assert.match(html, /querySelectorAll\('\[data-calendar-day\]'\)[\s\S]*?setAttribute\('aria-pressed'/);
+  assert.match(html, /calendar-day\[aria-pressed=\\"true\\"\]/);
+});
 process.stdout.write(JSON.stringify({ result: 'PASS', auditType: 'static-source-and-inline-js-syntax', checksPassed: checks.length, checks }, null, 2) + '\n');
