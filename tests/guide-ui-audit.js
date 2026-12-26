@@ -112,4 +112,30 @@ check('La métrica de trabajo muscular cuenta ejercicios, sin sumar segundos ni 
   assert.match(routines, /muscleExercises:mus\.length/);
   assert.match(routines, /ejercicios indicados/);
 });
+check('Las métricas de los 84 días conservan la etapa y unidades previstas', () => {
+  const routines = fs.readFileSync(path.join(__dirname, '..', 'routines-84.js'), 'utf8');
+  const context = { window: {} };
+  vm.createContext(context);
+  vm.runInContext(routines, context);
+  const metrics = context.window.MC48_getDailyMetrics;
+  assert.equal(typeof metrics, 'function');
+  for (let day = 1; day <= 84; day++) {
+    const row = metrics(day);
+    const expectedStage = day <= 21 ? 1 : day <= 42 ? 2 : day <= 63 ? 3 : 4;
+    assert.equal(row.day, day);
+    assert.equal(row.week, Math.ceil(day / 7));
+    assert.equal(row.stage, expectedStage);
+    for (const key of ['mobilityMovements', 'resistanceSeconds', 'functionalMovements', 'muscleExercises']) {
+      assert.equal(Number.isInteger(row[key]), true, 'Métrica no entera: ' + key + ', día ' + day);
+      assert.ok(row[key] >= 0, 'Métrica negativa: ' + key + ', día ' + day);
+    }
+  }
+  assert.equal(metrics(21).stage, 1);
+  assert.equal(metrics(22).stage, 2);
+  assert.equal(metrics(42).stage, 2);
+  assert.equal(metrics(43).stage, 3);
+  assert.equal(metrics(63).stage, 3);
+  assert.equal(metrics(64).stage, 4);
+  assert.equal(metrics(84).stage, 4);
+});
 process.stdout.write(JSON.stringify({ result: 'PASS', auditType: 'static-source-and-inline-js-syntax', checksPassed: checks.length, checks }, null, 2) + '\n');
