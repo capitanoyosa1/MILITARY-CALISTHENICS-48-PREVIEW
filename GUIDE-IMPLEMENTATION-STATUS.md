@@ -185,3 +185,24 @@ Esta rama es de desarrollo. No se ha hecho merge a `main` ni se ha desplegado la
 - Commits: `af867b2` (alta inicial del test), `2f47416` (corrección de expresiones regulares), `1f8e701` (integración en CI).
 - La prueba de correspondencia de rutinas también terminó correctamente dentro del mismo workflow.
 - Estado visual sin cambios: **0/33 imágenes incorporadas o aprobadas**. No se modificaron rutinas ni dosis, no se hizo merge a `main` y no se desplegó la rama.
+
+
+## Auditoría ampliada de identidad y cobertura diaria — CI PASS
+
+- Se amplió `tests/guide-mapping-audit.js` para revisar unicidad de IDs y nombres normalizados, uso de todas las fichas, apariciones por jornada y conciliación de los totales diarios.
+- Ejecución confirmada en GitHub Actions: run **51880692573**, job **160399096324**, commit auditado **444fb19e06fdce9a13be3c90490a61d7f8bc85da**.
+- Estado del workflow y del job: **completed / success**.
+- Resultado: **PASS**.
+- Días recorridos: **84/84**.
+- Fichas catalogadas: **33**; IDs únicos: **33**; nombres normalizados únicos: **33**.
+- Fichas utilizadas al menos una vez: **33/33**; fichas sin apariciones: **0**.
+- Apariciones de movimientos en rutinas: **412**.
+- Apariciones de calentamiento: **180**.
+- Apariciones de resistencia: **45**.
+- Total de apariciones asociadas a fichas: **637**.
+- Correspondencias sin resolver: **0**.
+- Se identificaron **24** calentamientos marcados como recuperación. La auditoría no los equipara automáticamente con días sin movimientos: los recuentos diarios se informan por separado y no se reinterpretan como descanso absoluto.
+- La prueba protege también la identidad separada de «Elevación de puntas» y «Elevación de puntas de pies».
+- Alcance: correspondencia textual, unicidad de identidad y frecuencia de uso. No certifica técnica de ejecución, indicación clínica ni calidad de futuras imágenes.
+- Commit de ampliación: `5afb3a4`; corrección de la condición de recuperación: `444fb19`.
+- Se mantiene el estado visual: **0 imágenes integradas y 0 aprobadas**. No se modificaron `routines-84.js`, las dosis ni las prescripciones de rutina. No se hizo merge a `main` ni se desplegó la rama.
