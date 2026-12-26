@@ -200,7 +200,7 @@ test('respaldo JSON, restauración, exportación CSV e impresión', async ({ pag
     page.locator('#backupTrack').click()
   ]);
   expect(backupFile.suggestedFilename()).toContain('.json');
-  await expect(page.locator('#backupStatus')).toContainText('Copia de seguridad descargada');
+  await expect(page.locator('#backupStatus')).toContainText('Copia completa descargada');
 
   const restore = {
     app: 'MILITARY CALISTHENICS 48+',
