@@ -229,4 +229,24 @@ check('Abrir un día desde Ver restaura la rutina y oculta la biblioteca', () =>
   assert.ok(handler.includes("routine').classList.remove('hidden')"));
   assert.ok(handler.includes("show(select.value)"));
 });
+
+check('Anterior y siguiente respetan los límites de los 84 días', () => {
+  assert.ok(html.includes("getElementById('prevDay').addEventListener('click',()=>show(Math.max(1,Number(select.value)-1)))"));
+  assert.ok(html.includes("getElementById('nextDay').addEventListener('click',()=>show(Math.min(84,Number(select.value)+1)))"));
+});
+check('Cambiar el día sincroniza selector, etiquetas y estado accesible del calendario', () => {
+  const start = html.indexOf('function show(day)');
+  const end = html.indexOf('function ', start + 10);
+  const showBody = html.slice(start, end > start ? end : start + 1800);
+  assert.ok(showBody.includes('select.value=day'));
+  assert.ok(showBody.includes("setAttribute('aria-pressed'"));
+  assert.ok(showBody.includes("getElementById('dayMeta').textContent='Día '+day+' / 84'"));
+});
+check('La navegación identifica la sección activa para tecnologías de asistencia', () => {
+  const start = html.indexOf('function setNav(');
+  const end = html.indexOf('function openGuides(', start);
+  const navBody = html.slice(start, end);
+  assert.ok(navBody.includes("setAttribute('aria-current','page')"));
+  assert.ok(navBody.includes("removeAttribute('aria-current')"));
+});
 process.stdout.write(JSON.stringify({ result: 'PASS', auditType: 'static-source-and-inline-js-syntax', checksPassed: checks.length, checks }, null, 2) + '\\n');
