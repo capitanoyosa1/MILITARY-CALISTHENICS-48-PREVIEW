@@ -15,7 +15,7 @@ test('portada de encabezado y 17 tarjetas fotográficas', async ({ page }) => {
   await expect(page.locator('.motivation-panel')).toHaveCount(0);
   await expect(page.locator('#homeCoverButton img')).toHaveCount(1);
   await expect(page.locator('#cards [data-new-key]')).toHaveCount(18);
-  await expect(page.locator('#cards .card-image img')).toHaveCount(17);
+  await expect(page.locator('#cards .card-image img')).toHaveCount(18);
   const hero = await page.locator('#homeCoverButton img').evaluate(el => ({
     objectFit: getComputedStyle(el).objectFit,
     objectPosition: getComputedStyle(el).objectPosition,
