@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 const cardKeys = [
-  'datos', 'recomendaciones', 'consulta', 'jornada',
+  'premium', 'datos', 'recomendaciones', 'consulta', 'jornada',
   ...Array.from({ length: 12 }, (_, i) => 'semana-' + (i + 1)),
   'progreso'
 ];
@@ -14,7 +14,7 @@ test('portada de encabezado y 17 tarjetas fotográficas', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.motivation-panel')).toHaveCount(0);
   await expect(page.locator('#homeCoverButton img')).toHaveCount(1);
-  await expect(page.locator('#cards [data-new-key]')).toHaveCount(17);
+  await expect(page.locator('#cards [data-new-key]')).toHaveCount(18);
   await expect(page.locator('#cards .card-image img')).toHaveCount(17);
   const hero = await page.locator('#homeCoverButton img').evaluate(el => ({
     objectFit: getComputedStyle(el).objectFit,
@@ -173,8 +173,7 @@ test('progreso refleja registros guardados y no genera errores', async ({ page }
 
 test('respaldo JSON, restauración, exportación CSV e impresión', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await page.locator('#homeCoverButton').click();
-  await page.locator('[data-open-key="progreso"]').click();
+  await page.locator('[data-new-key="progreso"]').click();
   await page.locator('#trackDate').fill('2026-01-01');
   await page.locator('#trackWeight').fill('87');
   await page.locator('#trackWaist').fill('107');
