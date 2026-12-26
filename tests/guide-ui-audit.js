@@ -176,4 +176,8 @@ check('El calendario identifica el día seleccionado con aria-pressed y actualiz
   assert.match(html, /querySelectorAll\('\[data-calendar-day\]'\)[\s\S]*?setAttribute\('aria-pressed'/);
   assert.match(html, /calendar-day\[aria-pressed="true"\]/);
 });
+check('La navegación comunica la sección activa con aria-current y sincroniza el estado visual', () => {
+  assert.match(html, /data-nav="home" aria-current="page"/);
+  assert.match(html, /function setNav\(active\)[\s\S]*?b\.classList\.toggle\('active',selected\)[\s\S]*?b\.setAttribute\('aria-current','page'\)[\s\S]*?b\.removeAttribute\('aria-current'\)/);
+});
 process.stdout.write(JSON.stringify({ result: 'PASS', auditType: 'static-source-and-inline-js-syntax', checksPassed: checks.length, checks }, null, 2) + '\n');
