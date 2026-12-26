@@ -26,7 +26,7 @@ function download(){
  const url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download='MC48-backup-'+new Date().toISOString().slice(0,10)+'.json';
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
- return {keys:payload.keys.length,missing:[]};
+ return {keys:payload.keys,missing:[]};
 }
 function validate(payload){
  if(!payload||payload.format!=='MC48_BACKUP'||payload.version!==VERSION||!payload.data||typeof payload.data!=='object'||Array.isArray(payload.data))throw new Error('El archivo no es una copia MC48 compatible.');
