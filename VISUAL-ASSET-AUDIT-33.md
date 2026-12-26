@@ -128,3 +128,34 @@ La ejecución **run 51845276020**, job **160285175604**, terminó `completed / s
 **Totales de control:** 412 apariciones en rutinas + 180 en calentamientos + 45 en resistencia = **637 apariciones**. 33 fichas usadas, 0 correspondencias sin resolver. La salida es una auditoría textual; no aprueba técnicas ni ilustraciones.
 
 **Prioridad operativa derivada:** comenzar el trabajo visual por las fichas con mayor frecuencia, sin saltarse la definición de ejecución aprobada ni los criterios de revisión clínica. La frecuencia solo ordena el trabajo.
+
+
+## Fichas prioritarias — preparación de brief sin inventar técnica
+
+Se revisaron el catálogo y las rutinas originales. El catálogo no contiene instrucciones de ejecución: `steps`, `commonErrors` y `safetyNotes` están vacíos en las 33 fichas. Las rutinas aportan nombres y dosis, pero no describen trayectoria, postura, apoyos ni rango. Por ello, esta sección separa lo que sí está documentado de lo que debe confirmarse antes de ilustrar.
+
+| ID | Movimiento | Uso auditado | Dosis o texto presente en la rutina | Dato técnico que falta para ilustrar |
+|---|---|---:|---|---|
+| `respiracion-tranquila` | Respiración tranquila | 60 | 5 ciclos en los calentamientos revisados | Postura, patrón de respiración y cualquier indicación/limitación |
+| `abrir-cerrar-manos` | Abrir y cerrar manos | 57 | 8; en algunas sesiones 10 | Posición de brazos/manos, amplitud y ritmo |
+| `flexion-extension-codos` | Flexión y extensión de codos | 56 | 5 o 6 | Posición del brazo, orientación de palma y recorrido permitido |
+| `movilidad-hombros` | Movilidad de hombros | 54 | 5 o 6 | Movimiento exacto (p. ej. dirección), posición, amplitud y si es unilateral/bilateral |
+| `bombeo-tobillos` | Bombeo de tobillos | 51 | 8 o 10 | Posición del pie, dirección y amplitud permitida |
+| `movimiento-alterno-brazos-sentado` | Movimiento alterno de brazos sentado | 45 | Intervalos de 15–30 segundos según semana | Posición de tronco, trayectoria de brazos, altura y amplitud |
+| `movilidad-suave-hombros` | Movilidad suave de hombros | 36 | 5 en calentamiento | Definir movimiento exacto y límites de amplitud |
+| `movilidad-suave-munecas` | Movilidad suave de muñecas | 36 | El calentamiento indica muñecas 5 por sentido | Definir sentidos y postura de antebrazo/mano |
+| `movilidad-suave-tobillos` | Movilidad suave de tobillos | 36 | El calentamiento indica tobillos 8 | Confirmar si corresponde al mismo gesto que bombeo de tobillos |
+| `marcha-sentado` | Marcha sentado | 25 | 5 o 6 por pierna | Posición de tronco, altura de elevación y alternancia |
+
+**Importante:** la dosis de la tabla se transcribe del programa; no es una instrucción técnica. No debe utilizarse como base para inferir cómo ejecutar el movimiento.
+
+### Formato requerido para cerrar cada brief
+
+Cada ficha necesita que el profesional que autorizó la rutina confirme:
+1. Posición inicial y posición final.
+2. Posición del cuerpo y apoyos permitidos.
+3. Trayectoria exacta del movimiento y si es alterno o simultáneo.
+4. Rango/amplitud permitida y cualquier movimiento que deba evitarse.
+5. Si la secuencia requiere una o varias viñetas para mostrarla con fidelidad.
+
+Hasta contar con esos datos, la ficha permanece pendiente y la aplicación no debe mostrar una ilustración como guía aprobada. Esta preparación no altera la rutina ni sus cantidades.
