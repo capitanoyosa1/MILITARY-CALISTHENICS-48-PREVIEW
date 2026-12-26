@@ -205,3 +205,22 @@ El texto de rutina contiene “Elevación de puntas de pies”, mientras que el 
 - Cambios en rutinas o dosis: **ninguno**.
 
 Esta fase completa la identificación de brechas documentales; no equivale a completar las guías visuales.
+
+
+
+## Inventario técnico de campos — resultado CI verificado
+
+La auditoría automatizada **run 51880945444**, job **160399902150**, commit **0d547d17837028b0b5539ac3bb0f6f14ef27334a**, terminó `completed / success`. El resultado por campo fue:
+
+| Campo | Fichas con contenido | Fichas sin contenido |
+|---|---:|---:|
+| Instrucciones de ejecución (`steps`) | 0 | 33 |
+| Errores comunes (`commonErrors`) | 0 | 33 |
+| Notas de seguridad (`safetyNotes`) | 0 | 33 |
+| Imagen (`image`) | 0 | 33 |
+| Texto alternativo (`imageAlt`) | 0 | 33 |
+| Revisión clínica completa (estado aprobado, revisor y fecha) | 0 | 33 |
+
+Las 33 fichas tienen ID, nombre y categoría; los 33 IDs y los 33 nombres normalizados son únicos. Las 33 revisiones clínicas siguen en estado `Pendiente`. El test lista por ID los campos ausentes de cada ficha en los logs de Actions.
+
+Este resultado confirma que el catálogo tiene la estructura necesaria para completar las guías, pero todavía no contiene instrucciones ni recursos aprobados. No se añadieron datos, imágenes ni aprobaciones; tampoco se modificaron rutinas o dosis.
