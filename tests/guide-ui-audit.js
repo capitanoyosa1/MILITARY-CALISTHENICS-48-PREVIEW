@@ -174,6 +174,6 @@ check('La sección Aviso oculta rutina, calendario y biblioteca para evitar vist
 check('El calendario identifica el día seleccionado con aria-pressed y actualiza el estado al cambiar de día', () => {
   assert.match(html, /data-calendar-day[\s\S]*?aria-pressed=/);
   assert.match(html, /querySelectorAll\('\[data-calendar-day\]'\)[\s\S]*?setAttribute\('aria-pressed'/);
-  assert.match(html, /calendar-day\[aria-pressed=\\"true\\"\]/);
+  assert.match(html, /calendar-day\[aria-pressed="true"\]/);
 });
 process.stdout.write(JSON.stringify({ result: 'PASS', auditType: 'static-source-and-inline-js-syntax', checksPassed: checks.length, checks }, null, 2) + '\n');
