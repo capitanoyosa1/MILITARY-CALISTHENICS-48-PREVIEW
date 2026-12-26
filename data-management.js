@@ -1,7 +1,7 @@
 (function(global){
 'use strict';
 const VERSION=1;
-const ARRAY_KEYS=new Set(['mc48-progress','mc48-weekly-v2']);
+const ARRAY_KEYS=new Set(['mc48-progress','mc48-weekly-v2','mc48-food-extra-v1']);
 const OBJECT_KEYS=new Set(['mc48-profile-v2','mc48-profile-v3','mc48-daily-check-v1','mc48-workday-v1','mc48-week-notes-v1','mc48-medical-v1','mc48-approved-moves-v1']);
 function keys(){
  const found=[];
@@ -52,6 +52,13 @@ function mergeValue(key,currentText,incomingText){
  const current=JSON.parse(currentText),incoming=JSON.parse(incomingText);
  if(ARRAY_KEYS.has(key)){
   if(!Array.isArray(current)||!Array.isArray(incoming))throw new Error('El historial '+key+' no contiene listas válidas.');
+  if(key==='mc48-food-extra-v1'){
+   if(current.some(x=>!plainObject(x))||incoming.some(x=>!plainObject(x)))throw new Error('El registro de alimentos extra contiene elementos inválidos.');
+   const signature=x=>JSON.stringify(x),counts=new Map(),incomingCounts=new Map(),result=current.slice();
+   current.forEach(x=>counts.set(signature(x),(counts.get(signature(x))||0)+1));
+   for(const item of incoming){const sig=signature(item),n=(incomingCounts.get(sig)||0)+1;incomingCounts.set(sig,n);if(n>(counts.get(sig)||0))result.push(item)}
+   return JSON.stringify(result);
+  }
   const map=new Map();
   for(const record of current){if(!plainObject(record)||typeof record.date!=='string')throw new Error('El historial actual '+key+' contiene un registro inválido.');map.set(record.date,record)}
   for(const record of incoming){
@@ -81,8 +88,8 @@ function restoreText(textValue){
  try{
   for(const item of planned){
    localStorage.setItem(item.key,item.value);
-   if(localStorage.getItem(item.key)!==item.value)throw new Error('No se pudo verificar '+item.key+'.');
    written.push(item);
+   if(localStorage.getItem(item.key)!==item.value)throw new Error('No se pudo verificar '+item.key+'.');
   }
  }catch(error){
   let rollbackFailed=false;
