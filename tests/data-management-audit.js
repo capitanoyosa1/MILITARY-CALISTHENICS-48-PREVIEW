@@ -5,7 +5,7 @@ const vm=require('node:vm');
 const source=fs.readFileSync('data-management.js','utf8');
 function makeStore(seed={}){
  const values=new Map(Object.entries(seed));
- return {get length(){return values.size},key(i){return [...values.keys()][i]??null},getItem(k){return values.has(k)?values.get(k):null},setItem(k,v){values.set(k,String(v))},values};
+ return {get length(){return values.size},key(i){return [...values.keys()][i]??null},getItem(k){return values.has(k)?values.get(k):null},setItem(k,v){if(this.failKey===k)throw new Error('quota');values.set(k,String(v))},removeItem(k){values.delete(k)},failKey:null,values};
 }
 function load(store){
  const window={};vm.runInNewContext(source,{window,localStorage:store,Date,Blob:function(){},document:{},setTimeout(){}});
@@ -33,4 +33,11 @@ function load(store){
  assert.throws(()=>load(store).restoreText(JSON.stringify(backup)),/JSON válido/);
  assert.equal(store.length,0,'No debe haber escrituras parciales si una entrada es inválida');
 }
-console.log('PASS: snapshot, restore-missing-only, conflict preservation, full validation before writes.');
+
+{
+ const store=makeStore();store.failKey='mc48-weekly-v2';
+ const backup={format:'MC48_BACKUP',version:1,data:{'mc48-profile-v2':'{"weight":87}','mc48-weekly-v2':'[]'}};
+ assert.throws(()=>load(store).restoreText(JSON.stringify(backup)),/Se revirtieron/);
+ assert.equal(store.length,0,'Si falla el almacenamiento, las claves añadidas deben revertirse');
+}
+console.log('PASS: snapshot, restore-missing-only, conflict preservation, full validation and rollback.');
