@@ -1,4 +1,4 @@
-const CACHE_NAME = "mc48-v65";
+const CACHE_NAME = "mc48-v66";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -55,16 +55,16 @@ self.addEventListener("fetch", event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
 
-    // For page navigation, prefer the newest version and fall back offline.
+    // Cache each navigated page under its own route. The premium iframe must
+    // never replace the main index.html offline fallback.
     if (request.mode === "navigate") {
+      const pageKey = url.pathname.endsWith("/app-premium.html") ? "./app-premium.html" : "./index.html";
       try {
         const response = await fetch(request);
-        if (response && response.ok) {
-          await cache.put("./index.html", response.clone());
-        }
+        if (response && response.ok) await cache.put(pageKey, response.clone());
         return response;
       } catch (error) {
-        return (await cache.match("./index.html")) || Response.error();
+        return (await cache.match(request)) || (await cache.match(pageKey)) || Response.error();
       }
     }
 
