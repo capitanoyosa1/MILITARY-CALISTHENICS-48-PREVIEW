@@ -223,7 +223,8 @@ check('Rutina y biblioteca ocultan las otras vistas principales antes de mostrar
   assert.ok(guides.includes("box.classList.remove('hidden')"));
 });
 check('Abrir un día desde Ver restaura la rutina y oculta la biblioteca', () => {
-  const handler = html.slice(html.indexOf("getElementById('openDay')"), html.indexOf("document.getElementById('guideSearch')"));
+  const handlerStart = html.indexOf("document.getElementById('openDay').addEventListener");
+  const handler = html.slice(handlerStart, html.indexOf("document.getElementById('guideSearch')", handlerStart));
   assert.ok(handler.includes("guideLibrary').classList.add('hidden')"));
   assert.ok(handler.includes("routine').classList.remove('hidden')"));
   assert.ok(handler.includes("show(select.value)"));
