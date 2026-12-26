@@ -228,4 +228,4 @@ check('Abrir un día desde Ver restaura la rutina y oculta la biblioteca', () =>
   assert.ok(handler.includes("routine').classList.remove('hidden')"));
   assert.ok(handler.includes("show(select.value)"));
 });
-\nprocess.stdout.write(JSON.stringify({ result: 'PASS', auditType: 'static-source-and-inline-js-syntax', checksPassed: checks.length, checks }, null, 2) + '\n');
+process.stdout.write(JSON.stringify({ result: 'PASS', auditType: 'static-source-and-inline-js-syntax', checksPassed: checks.length, checks }, null, 2) + '\\n');
