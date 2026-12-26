@@ -241,3 +241,23 @@ Esta rama es de desarrollo. No se ha hecho merge a `main` ni se ha desplegado la
 - Commits de implementación: `0bc2628` (calendario), `ba7f036` (etiqueta Aviso); prueba estática añadida en `c3d1bdf`.
 - La ejecución CI para esos commits no apareció en la consulta de ejecuciones por SHA/evento push. Por ello, la nueva navegación está implementada en el código, pero **aún no se declara CI PASS ni prueba de navegador/Android**.
 - No se modificaron rutinas ni dosis, no se añadieron imágenes y no se hizo merge/despliegue.
+
+
+## Revalidación y preservación de las rutinas — 26-12-2026
+
+- Rama verificada: `premium-data-integrity-fixes-2026-12-26`.
+- Commit verificado: `f268a82bd10078aef7344e757623d93788ce1c3f`.
+- GitHub Actions run **51931834545**, job **160562378765**: `completed / success`.
+- Pasaron las pruebas de mapeo de los 84 días, preservación contra la versión original de `main`, interfaz/JavaScript de guías, inventario técnico de fichas y respaldo/restauración.
+- La prueba nueva de preservación compara el contenido renderizado de los 84 días contra el archivo original de `main`, excluyendo solamente el aviso informativo y el resumen gráfico. Confirma que movimientos, cantidades, calentamientos y descansos no cambiaron.
+- La prueba ampliada de respaldo/restauración comprueba combinación de datos antiguos y actuales para perfil, controles diarios, progreso, extras de alimentación y jornadas laborales. Conserva los valores existentes y añade solo campos o fechas faltantes.
+- Los avisos activos de las vistas de semana y resumen diario ya no indican que falte autorización médica.
+- Caché PWA actual: `mc48-v71`.
+- Comparación de ramas: desarrollo **171 commits ahead / 0 behind** respecto a `main`. No se hizo merge ni se modificó `main`.
+- No se realizó prueba visual real en Chrome o Android.
+
+## Pendiente que depende de recursos visuales
+
+- Inventario recursivo de los árboles Git de `main` y de esta rama: **0 imágenes raster (PNG/JPG/JPEG/WEBP/GIF)**. El único SVG encontrado es `icons/icon.svg`, que es un icono y no representa ejercicios.
+- Las 33 fichas siguen sin imagen, texto alternativo, instrucciones de ejecución, errores comunes ni notas de seguridad aprobadas.
+- No se asignaron imágenes genéricas ni se inventaron instrucciones. Para completar esta parte se necesita localizar recursos visuales existentes aptos o contar con aprobación para producirlos, además de la revisión correspondiente.
