@@ -196,4 +196,12 @@ check('La interfaz compacta adapta encabezado, paneles, selector y navegación a
   assert.match(html, /@media\(max-width:380px\)\{[\s\S]*?\.shell\{padding-left:12px;padding-right:12px\}[\s\S]*?\.navinner\{gap:4px\}[\s\S]*?\.nav button\{min-width:0;[^}]*white-space:normal/);
   assert.match(html, /\.dayselect\{padding:10px 7px;font-size:13px\}/);
 });
+
+check('Las tarjetas de ejercicios, dosis y avisos permiten ajustar y partir texto largo sin desbordar', () => {
+  assert.match(html, /\.exercise\{min-width:0\}/);
+  assert.match(html, /\.exercise>strong\{overflow-wrap:anywhere;line-height:1\.35\}/);
+  assert.match(html, /\.exercise>\.muted\{overflow-wrap:anywhere\}/);
+  assert.match(html, /\.guide span\{min-width:0;overflow-wrap:anywhere\}/);
+  assert.match(html, /\.accordion summary\{min-width:0;overflow-wrap:anywhere\}/);
+});
 process.stdout.write(JSON.stringify({ result: 'PASS', auditType: 'static-source-and-inline-js-syntax', checksPassed: checks.length, checks }, null, 2) + '\n');
