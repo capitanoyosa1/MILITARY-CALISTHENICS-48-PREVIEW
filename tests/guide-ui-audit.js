@@ -180,4 +180,7 @@ check('La navegación comunica la sección activa con aria-current y sincroniza 
   assert.match(html, /data-nav="home" aria-current="page"/);
   assert.match(html, /function setNav\(active\)[\s\S]*?b\.classList\.toggle\('active',selected\)[\s\S]*?b\.setAttribute\('aria-current','page'\)[\s\S]*?b\.removeAttribute\('aria-current'\)/);
 });
-check('La navegación inferior ofrece un indicador de foco visible para teclado', () => {\n  assert.match(html, /\\.nav button:focus-visible\\{outline:2px solid var\\(--gold\\);outline-offset:2px;border-radius:10px\\}/);\n});\nprocess.stdout.write(JSON.stringify({ result: 'PASS', auditType: 'static-source-and-inline-js-syntax', checksPassed: checks.length, checks }, null, 2) + '\n');
+check('La navegación inferior ofrece un indicador de foco visible para teclado', () => {
+  assert.match(html, /\.nav button:focus-visible\{outline:2px solid var\(--gold\);outline-offset:2px;border-radius:10px\}/);
+});
+process.stdout.write(JSON.stringify({ result: 'PASS', auditType: 'static-source-and-inline-js-syntax', checksPassed: checks.length, checks }, null, 2) + '\n');
