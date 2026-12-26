@@ -186,4 +186,9 @@ check('La navegación inferior ofrece un indicador de foco visible para teclado'
 check('Los botones de navegación inferior mantienen un área táctil mínima de 48 px', () => {
   assert.match(html, /\.nav button\{flex:1;min-height:48px;/);
 });
+
+check('El calendario conserva columnas táctiles de al menos 40 px en pantallas estrechas y permite desplazamiento horizontal', () => {
+  assert.match(html, /\.calendar-grid\{[^}]*grid-template-columns:repeat\(7,minmax\(40px,1fr\)\)[^}]*overflow-x:auto/);
+  assert.match(html, /\.calendar-day\{min-height:40px\}/);
+});
 process.stdout.write(JSON.stringify({ result: 'PASS', auditType: 'static-source-and-inline-js-syntax', checksPassed: checks.length, checks }, null, 2) + '\n');
