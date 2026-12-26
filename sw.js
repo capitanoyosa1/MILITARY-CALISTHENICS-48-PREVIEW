@@ -1,9 +1,10 @@
-const CACHE_NAME = "mc48-v55";
+const CACHE_NAME = "mc48-v56";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./icons/icon.svg"
+  "./icons/icon.svg",
+  "./routines-84.js"
 ];
 
 self.addEventListener("install", event => {
