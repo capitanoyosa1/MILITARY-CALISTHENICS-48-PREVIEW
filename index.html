@@ -274,6 +274,8 @@ window.MC48_showRecommendations=showRecommendations;
 window.MC48_showMedical=showMedical;
 window.MC48_showWork=showWork;
 window.MC48_showProgress=showProgress;
+const requestedSection=new URLSearchParams(window.location.search).get('section');
+if(requestedSection&&['datos','recomendaciones','progreso','consulta','jornada'].includes(requestedSection)){openSection(requestedSection);}
 })();
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(e=>console.warn("Offline no disponible",e)));}</script>
