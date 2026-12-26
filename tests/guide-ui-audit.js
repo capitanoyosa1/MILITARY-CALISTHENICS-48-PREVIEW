@@ -55,4 +55,28 @@ check('Las fichas pendientes no se presentan como instrucciones para ejercitarse
   assert.match(html, /No realices un movimiento basándote solo en una ficha pendiente/);
 });
 
+
+check('La biblioteca advierte explícitamente que una ficha pendiente no es una instrucción', () => {
+  assert.match(html, /id="guideLibraryNotice" role="status"/);
+  assert.match(html, /Una ficha pendiente no es una instrucción para realizar el ejercicio/);
+});
+check('La biblioteca informa el total, las aprobadas y las pendientes desde el catálogo', () => {
+  assert.match(html, /all\\.length\\+' fichas catalogadas'/);
+  assert.match(html, /approved\\+' ilustraciones aprobadas'/);
+  assert.match(html, /\\(all\\.length-approved\\)\\+' pendientes'/);
+});
+check('La búsqueda de biblioteca filtra por nombre y categoría', () => {
+  assert.match(html, /all\\.filter\\(x=>\\(x\\.name\\+' '\\+x\\.category\\)\\.toLowerCase\\(\\)\\.includes\\(term\\)\\)/);
+  assert.match(html, /Sin resultados\\./);
+});
+check('El detalle distingue la ficha pendiente y no inventa revisor ni fecha', () => {
+  assert.match(html, /item\\.status\\|\\|'Pendiente'/);
+  assert.match(html, /'Sin registrar'/);
+  assert.match(html, /Revisor: /);
+  assert.match(html, /Fecha: /);
+});
+check('La ficha pendiente mantiene el aviso de no usarla como instrucción', () => {
+  assert.match(html, /Pendiente de revisión y aprobación\\. No usar como instrucción de ejercicio\\./);
+});
+
 process.stdout.write(JSON.stringify({ result: 'PASS', auditType: 'static-source-and-inline-js-syntax', checksPassed: checks.length, checks }, null, 2) + '\n');
