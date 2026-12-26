@@ -282,8 +282,8 @@ check('Los identificadores HTML estáticos son únicos', () => {
 });
 check('Los cinco controles de navegación tienen nombres visibles y valores data-nav únicos', () => {
   const nav = [...html.matchAll(/<button[^>]*data-nav="([^"]+)"[^>]*>([\s\S]*?)<\/button>/g)];
-  assert.equal(nav.length, 5);
-  assert.equal(new Set(nav.map(match => match[1])).size, 5);
+  assert.equal(nav.length, 6);
+  assert.equal(new Set(nav.map(match => match[1])).size, 6);
   for (const match of nav) assert.ok(match[2].replace(/<[^>]*>/g, '').trim(), 'Botón de navegación sin nombre visible');
 });
 check('Los controles de cambio y apertura del día tienen etiquetas visibles', () => {
