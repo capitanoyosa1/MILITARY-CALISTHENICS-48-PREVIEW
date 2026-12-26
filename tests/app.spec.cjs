@@ -269,3 +269,34 @@ test('portada usa solo la franja superior, elimina mentalidad y abre días a pan
   await page.locator('[data-back="1"]').click();
   await expect(page.locator('#modal')).not.toHaveClass(/day-screen/);
 });
+
+test('experiencia premium: iframe, navegación, calendario, guías, respaldo y regreso', async ({ page }) => {
+  const pageErrors = [];
+  page.on('pageerror', error => pageErrors.push(error.message));
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+  await page.locator('[data-new-key="premium"]').click();
+  const premium = page.frameLocator('#mc48PremiumFrame');
+  await expect(premium.locator('.hero h1')).toContainText('Entrena con control');
+  await expect(premium.locator('#daySelect option')).toHaveCount(84);
+
+  await premium.locator('[data-nav="calendar"]').click();
+  await expect(premium.locator('[data-calendar-day]')).toHaveCount(84);
+  await premium.locator('[data-calendar-day="22"]').click();
+  await expect(premium.locator('#dayNum')).toHaveText('22');
+  await expect(premium.locator('#stageLabel')).toHaveText('Etapa 2');
+
+  await premium.locator('[data-nav="guides"]').click();
+  await expect(premium.locator('#guideStats')).toContainText('33 fichas catalogadas');
+  await premium.locator('#guideList [data-guide]').first().click();
+  await expect(premium.locator('#guideDetail')).toBeVisible();
+
+  await premium.locator('[data-nav="data"]').click();
+  await premium.locator('#createBackup').click();
+  await expect(premium.locator('#backupStatus')).toContainText('Copia creada');
+
+  await premium.locator('a[href="./index.html"][target="_top"]').first().click();
+  await expect(page).toHaveURL(/\/index\.html$/);
+  await expect(page.locator('[data-new-key="premium"]')).toBeVisible();
+  expect(pageErrors).toEqual([]);
+});
