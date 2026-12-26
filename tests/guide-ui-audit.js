@@ -204,4 +204,30 @@ check('Las tarjetas de ejercicios, dosis y avisos permiten ajustar y partir text
   assert.match(html, /\.guide span\{min-width:0;overflow-wrap:anywhere\}/);
   assert.match(html, /\.accordion summary\{min-width:0;overflow-wrap:anywhere\}/);
 });
-process.stdout.write(JSON.stringify({ result: 'PASS', auditType: 'static-source-and-inline-js-syntax', checksPassed: checks.length, checks }, null, 2) + '\n');
+
+check('Inicio restaura la vista de rutina y oculta calendario y biblioteca', () => {
+  const home = html.match(/else if\\(v==='home'\\)\\{([\\s\\S]*?)\\}else if\\(v==='notes'/);
+  assert.ok(home, 'No se encontró el controlador de Inicio');
+  assert.match(home[1], /guideLibrary'[\\s\\S]*?classList\\.add\\('hidden'\\)/);
+  assert.match(home[1], /calendarView'[\\s\\S]*?classList\\.add\\('hidden'\\)/);
+  assert.match(home[1], /routine'[\\s\\S]*?classList\\.remove\\('hidden'\\)/);
+});
+check('Rutina y biblioteca ocultan las otras vistas principales antes de mostrarse', () => {
+  const routine = html.match(/function openRoutine\\(\\)\\{([\\s\\S]*?)\\}\\nfunction openCalendar/);
+  const guides = html.match(/function openGuides\\(\\)\\{([\\s\\S]*?)\\}\\nfunction showGuide/);
+  assert.ok(routine && guides, 'No se encontraron ambos controladores');
+  assert.match(routine[1], /guideLibrary'[\\s\\S]*?classList\\.add\\('hidden'\\)/);
+  assert.match(routine[1], /calendarView'[\\s\\S]*?classList\\.add\\('hidden'\\)/);
+  assert.match(routine[1], /routine'[\\s\\S]*?classList\\.remove\\('hidden'\\)/);
+  assert.match(guides[1], /calendarView'[\\s\\S]*?classList\\.add\\('hidden'\\)/);
+  assert.match(guides[1], /routine'[\\s\\S]*?classList\\.add\\('hidden'\\)/);
+  assert.match(guides[1], /guideLibrary'[\\s\\S]*?classList\\.remove\\('hidden'\\)/);
+});
+check('Abrir un día desde Ver restaura la rutina y oculta la biblioteca', () => {
+  const handler = html.match(/getElementById\\('openDay'\\)\\.addEventListener\\('click',\\(\\)=>\\{([\\s\\S]*?)\\}\\);/);
+  assert.ok(handler, 'No se encontró el botón Ver');
+  assert.match(handler[1], /guideLibrary'[\\s\\S]*?classList\\.add\\('hidden'\\)/);
+  assert.match(handler[1], /routine'[\\s\\S]*?classList\\.remove\\('hidden'\\)/);
+  assert.match(handler[1], /show\\(select\\.value\\)/);
+});
+\nprocess.stdout.write(JSON.stringify({ result: 'PASS', auditType: 'static-source-and-inline-js-syntax', checksPassed: checks.length, checks }, null, 2) + '\n');
