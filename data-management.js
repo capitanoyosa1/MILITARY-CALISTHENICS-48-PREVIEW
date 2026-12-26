@@ -1,21 +1,25 @@
 (function(global){
 'use strict';
 const VERSION=1;
-const KNOWN_KEYS=[
-'mc48-profile-v2','mc48-profile-v3','mc48-weekly-v2','mc48-progress',
-'mc48-food-extra-v1','mc48-daily-check-v1','mc48-approved-moves-v1'
-];
 function keys(){
- const found=new Set(KNOWN_KEYS);
- try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('mc48-'))found.add(k)}}catch(e){}
- return [...found].sort();
+ const found=[];
+ try{
+  for(let i=0;i<localStorage.length;i++){
+   const key=localStorage.key(i);
+   if(key&&key.startsWith('mc48-'))found.push(key);
+  }
+ }catch(error){throw new Error('No se pudo enumerar el almacenamiento local: '+error.message)}
+ return [...new Set(found)].sort();
 }
 function snapshot(){
- const data={},missing=[];
+ const data={};
  for(const key of keys()){
-  try{const value=localStorage.getItem(key);if(value!==null)data[key]=value;else missing.push(key)}catch(e){missing.push(key)}
+  let value;
+  try{value=localStorage.getItem(key)}catch(error){throw new Error('No se pudo leer '+key+'. La copia no se creó.')}
+  if(typeof value!=='string')throw new Error('No se pudo leer '+key+'. La copia no se creó.');
+  data[key]=value;
  }
- return {format:'MC48_BACKUP',version:VERSION,createdAt:new Date().toISOString(),keys:Object.keys(data).length,data,missing};
+ return {format:'MC48_BACKUP',version:VERSION,createdAt:new Date().toISOString(),keys:Object.keys(data).length,data};
 }
 function download(){
  const payload=snapshot(),blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
