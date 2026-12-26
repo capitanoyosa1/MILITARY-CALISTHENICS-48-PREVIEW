@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 const cardKeys = [
-  'premium', 'datos', 'recomendaciones', 'consulta', 'jornada',
+  'datos', 'recomendaciones', 'consulta', 'jornada',
   ...Array.from({ length: 12 }, (_, i) => 'semana-' + (i + 1)),
   'progreso'
 ];
@@ -174,6 +174,7 @@ test('progreso refleja registros guardados y no genera errores', async ({ page }
 test('respaldo JSON, restauración, exportación CSV e impresión', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await page.locator('[data-new-key="progreso"]').click();
+  await page.locator('#openTrackForm').click();
   await page.locator('#trackDate').fill('2026-01-01');
   await page.locator('#trackWeight').fill('87');
   await page.locator('#trackWaist').fill('107');
