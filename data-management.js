@@ -38,9 +38,14 @@ function restoreText(textValue){
  let payload;try{payload=JSON.parse(textValue)}catch(e){throw new Error('El archivo no contiene JSON válido.')}
  const entries=validate(payload),added=[],skipped=[];
  // Two-phase validation above ensures malformed backups cannot partially write.
- for(const [key,value] of entries){
-  if(localStorage.getItem(key)===null){localStorage.setItem(key,value);added.push(key)}
-  else skipped.push(key);
+ try{
+  for(const [key,value] of entries){
+   if(localStorage.getItem(key)===null){localStorage.setItem(key,value);added.push(key)}
+   else skipped.push(key);
+  }
+ }catch(error){
+  for(const key of added){try{localStorage.removeItem(key)}catch(rollbackError){}}
+  throw new Error('Falló el almacenamiento. Se revirtieron las claves añadidas: '+error.message);
  }
  return {added,skipped,sourceCreatedAt:payload.createdAt||null};
 }
