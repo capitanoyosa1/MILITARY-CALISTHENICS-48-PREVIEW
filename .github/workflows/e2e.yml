@@ -5,6 +5,9 @@ on:
   push:
     branches: [main, premium-data-integrity-fixes-2026-12-26]
   workflow_dispatch:
+concurrency:
+  group: mc48-browser-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
