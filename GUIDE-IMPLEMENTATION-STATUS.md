@@ -231,3 +231,13 @@ Esta rama es de desarrollo. No se ha hecho merge a `main` ni se ha desplegado la
 - Los 17 controles son comprobaciones estáticas de código y sintaxis; **no** constituyen una prueba real de interacción, diseño o visualización en navegador/Android.
 - No se modificaron rutinas ni dosis. No se incorporaron ni aprobaron imágenes. No se hizo merge a `main` ni se desplegó esta rama.
 - Enlace de evidencia: https://github.com/capitanoyosa1/MILITARY-CALISTHENICS-48-PREVIEW/actions/runs/51881735725
+
+
+## Navegación funcional — calendario de 84 días (25-12-2026)
+
+- Se detectó que la pestaña «Calendario» solo enfocaba el selector de día y no presentaba un calendario. Se implementó una vista de calendario con 84 botones, agrupados visualmente por semana.
+- Al seleccionar un día, la vista abre la rutina de ese día mediante la función existente de renderizado; no altera el contenido ni las dosis.
+- La pestaña anteriormente rotulada «Notas» se renombró «Aviso», porque su acción lleva al aviso informativo al pie de la página y no ofrece un bloc de notas.
+- Commits de implementación: `0bc2628` (calendario), `ba7f036` (etiqueta Aviso); prueba estática añadida en `c3d1bdf`.
+- La ejecución CI para esos commits no apareció en la consulta de ejecuciones por SHA/evento push. Por ello, la nueva navegación está implementada en el código, pero **aún no se declara CI PASS ni prueba de navegador/Android**.
+- No se modificaron rutinas ni dosis, no se añadieron imágenes y no se hizo merge/despliegue.
