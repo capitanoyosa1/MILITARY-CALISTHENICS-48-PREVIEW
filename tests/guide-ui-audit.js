@@ -77,4 +77,21 @@ check('La ficha pendiente mantiene el aviso de no usarla como instrucción', () 
   assert.ok(html.includes('Pendiente de revisión y aprobación. No usar como instrucción de ejercicio.'));
 });
 
+
+check('La pestaña Calendario abre una cuadrícula de los 84 días', () => {
+  assert.ok(html.includes('id="calendarView"'));
+  assert.ok(html.includes('id="calendarGrid"'));
+  assert.match(html, /Array\.from\(\{length:84\}/);
+  assert.match(html, /function openCalendar\(\)/);
+});
+check('Seleccionar un día del calendario abre la rutina correspondiente', () => {
+  assert.match(html, /data-calendar-day/);
+  assert.match(html, /show\(day\)/);
+  assert.match(html, /else if\(v==='calendar'\)\{openCalendar\(\)\}/);
+});
+check('Las vistas de calendario, rutina y biblioteca se ocultan al cambiar de sección', () => {
+  assert.match(html, /function openRoutine\(\)[\s\S]*?calendarView'[\s\S]*?classList\.add\('hidden'\)/);
+  assert.match(html, /function openGuides\(\)[\s\S]*?calendarView'[\s\S]*?classList\.add\('hidden'\)/);
+});
+
 process.stdout.write(JSON.stringify({ result: 'PASS', auditType: 'static-source-and-inline-js-syntax', checksPassed: checks.length, checks }, null, 2) + '\n');
