@@ -172,3 +172,16 @@ Esta rama es de desarrollo. No se ha hecho merge a `main` ni se ha desplegado la
 - Verificación estática del archivo guardado: los 11 controles inspeccionados están presentes (criterio central, imagen, alt, revisor, fecha, coincidencia exacta y uso del criterio en las cuatro vistas).
 - Commit: `e01db39`.
 - El catálogo sigue sin imágenes ni aprobaciones: 0/33. Este endurecimiento no crea ni aprueba contenido y no modifica las rutinas ni sus dosis.
+
+
+## Auditoría de interfaz de guías — CI PASS
+
+- Se añadió `tests/guide-ui-audit.js` y se integró al workflow de auditoría junto a la prueba de correspondencia de los 84 días.
+- Ejecución confirmada en GitHub Actions: run **51880474710**, job **160398397651**, commit auditado **1f8e701a67fcee43e69cfd00775892c49f236044**.
+- Estado del workflow y del job: **completed / success**.
+- Resultado de la prueba de interfaz: **PASS, 12/12 controles**.
+- Los controles comprueban sintaxis del JavaScript inline, condición central de aprobación (ruta, texto alternativo, estado de ficha, revisión clínica, revisor y fecha), uso de esa condición en tarjetas/detalle/biblioteca/cobertura diaria, coincidencia exacta normalizada, ausencia del alias cruzado entre los dos movimientos de elevación de puntas, separación de dosis y advertencia para fichas pendientes.
+- Alcance: auditoría estática de código y sintaxis; no es una prueba visual en navegador, no valida la ejecución clínica y no valida ilustraciones.
+- Commits: `af867b2` (alta inicial del test), `2f47416` (corrección de expresiones regulares), `1f8e701` (integración en CI).
+- La prueba de correspondencia de rutinas también terminó correctamente dentro del mismo workflow.
+- Estado visual sin cambios: **0/33 imágenes incorporadas o aprobadas**. No se modificaron rutinas ni dosis, no se hizo merge a `main` y no se desplegó la rama.
