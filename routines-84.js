@@ -96,12 +96,8 @@
       sections.push('<h3>Trabajo muscular por grupos</h3>'+list(mus));
       sections.push('<h3>Espalda baja y estabilizadores profundos</h3><p>La selección de ejercicios específicos para esta zona debe quedar individualizada por el profesional que revise tu historial. No se prescriben hiperextensiones, planchas ni posiciones de suspensión del tronco.</p>');
     }
-    const sumDose=(items)=>items.reduce((total,item)=>{const matches=String(item).match(/\d+/g)||[];return total+(matches.length?Number(matches[matches.length-1]):0)},0);
-    const mobilityTotal=sumDose(mob);
-    const functionalTotal=sumDose(fun);
-    const chartRows=[['Movilidad y coordinación',mobilityTotal,'repeticiones indicadas'],...(stage>=2?[['Resistencia',res,'segundos']]:[]),...(stage>=3?[['Fuerza funcional',functionalTotal,'repeticiones indicadas']]:[]),...(stage>=4?[['Trabajo muscular',mus.length,'ejercicios indicados']]:[])];
-    const chartMax=Math.max(1,...chartRows.map(x=>x[1]));
-    const chart='<section class="day-achievement" aria-label="Carga programada para este día"><h3>Gráfica de trabajo programado para hoy</h3><p>La gráfica resume la cantidad indicada en la rutina; no representa resultados físicos ni ejercicios completados. Registra lo que realmente hiciste al terminar.</p>'+chartRows.map(([label,value,unit])=>'<div class="achievement-row"><div class="achievement-label"><strong>'+label+'</strong><span>'+value+' '+unit+'</span></div><div class="achievement-track"><span style="width:'+Math.round(value/chartMax*100)+'%"></span></div></div>').join('')+'</section>';
+    const chartRows=[['Movilidad y coordinación',mob.length,'movimientos indicados'],...(stage>=2?[['Resistencia',res,'segundos programados']]:[]),...(stage>=3?[['Fuerza funcional',fun.length,'movimientos indicados']]:[]),...(stage>=4?[['Trabajo muscular',mus.length,'ejercicios indicados']]:[])];
+    const chart='<section class="day-achievement" aria-label="Resumen del trabajo programado para este día"><h3>Resumen del trabajo programado para hoy</h3><p>Las cantidades se mantienen en sus unidades originales. Los movimientos no se convierten en repeticiones acumuladas y los segundos no se comparan con ejercicios. Este resumen describe lo programado, no resultados físicos ni trabajo completado.</p>'+chartRows.map(([label,value,unit])=>'<div class="achievement-row"><div class="achievement-label"><strong>'+label+'</strong><span>'+value+' '+unit+'</span></div></div>').join('')+'</section>';
     sections.push('<p><strong>Registro:</strong> anota repeticiones completadas, segundos, comodidad y cualquier síntoma. No entrenes hasta el agotamiento.</p>');
     return '<div class="routine-day"><p><strong>Etapa '+stage+' · Semana '+week+' · Día '+day+'</strong></p>'+sections.join('')+chart+'</div>';
   }
@@ -114,8 +110,7 @@
     else if(week===3)mob=mobility3[dow];
     else if(week<=6){mob=base4[dow];res=resistance[week-4][dow];}
     else{mob=base4[dow];res=resistance[2][dow];fun=functional[Math.min(week-7,2)][dow]||[];if(week>=10)mus=muscle[week-10][dow]||[];}
-    const sum=(items)=>items.reduce((total,item)=>{const matches=String(item).match(/\d+/g)||[];return total+matches.reduce((a,b)=>a+Number(b),0)},0);
-    return {day,week,stage,mobility:sum(mob),resistance:res,functional:sum(fun),muscle:mus.length};
+    return {day,week,stage,mobilityMovements:mob.length,resistanceSeconds:res,functionalMovements:fun.length,muscleExercises:mus.length};
   };
   window.MC48_renderRoutine=render;
 })();
