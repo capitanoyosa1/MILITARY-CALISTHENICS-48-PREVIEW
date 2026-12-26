@@ -296,4 +296,18 @@ check('Los controles de cambio y apertura del día tienen etiquetas visibles', (
     assert.ok(button.replace(/<[^>]*>/g, '').includes(label), 'El control ' + id + ' no tiene texto identificable');
   }
 });
+
+check('El selector de día tiene una etiqueta accesible y un control de búsqueda de guías también', () => {
+  assert.match(html, /<select[^>]*id="daySelect"[^>]*aria-label="Seleccionar día"/);
+  assert.match(html, /<input[^>]*id="guideSearch"[^>]*type="search"[^>]*aria-label="Buscar movimiento"/);
+});
+check('Los resultados de búsqueda y el detalle de guía tienen regiones identificables', () => {
+  assert.ok(html.includes('id="guideList"'));
+  assert.match(html, /id="guideDetail"[^>]*aria-live="polite"/);
+  assert.match(html, /id="guideStats"[^>]*aria-live="polite"/);
+});
+check('La biblioteca mantiene un aviso accesible sobre el estado pendiente de las fichas', () => {
+  assert.match(html, /id="guideLibraryNotice"[^>]*role="status"/);
+  assert.ok(html.includes('Una ficha pendiente no es una instrucción para realizar el ejercicio.'));
+});
 process.stdout.write(JSON.stringify({ result: 'PASS', auditType: 'static-source-and-inline-js-syntax', checksPassed: checks.length, checks }, null, 2) + '\\n');
