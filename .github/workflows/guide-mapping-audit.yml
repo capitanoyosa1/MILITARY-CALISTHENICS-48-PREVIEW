@@ -1,7 +1,7 @@
 name: Audit 84-day guide mapping
 on:
   push:
-    branches: [premium-app-visual-redesign]
+    branches: [premium-app-visual-redesign, premium-data-integrity-fixes-2026-12-26]
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,3 +21,5 @@ jobs:
         run: node tests/guide-ui-audit.js
       - name: Inventory technical completeness of 33 guide fichas
         run: node tests/guide-technical-completeness-audit.js
+      - name: Test safe backup and restore
+        run: node tests/data-management-audit.js
