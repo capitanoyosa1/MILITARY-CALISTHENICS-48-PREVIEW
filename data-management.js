@@ -2,7 +2,7 @@
 'use strict';
 const VERSION=1;
 const ARRAY_KEYS=new Set(['mc48-progress','mc48-weekly-v2']);
-const OBJECT_KEYS=new Set(['mc48-profile-v2','mc48-profile-v3','mc48-daily-check-v1','mc48-workday-v1','mc48-week-notes-v1','mc48-medical-v1','mc48-approved-moves-v1']);
+const OBJECT_KEYS=new Set(['mc48-profile-v2','mc48-profile-v3','mc48-daily-check-v1','mc48-week-notes-v1','mc48-medical-v1','mc48-approved-moves-v1']);
 function keys(){
  const found=[];
  try{for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key&&key.startsWith('mc48-'))found.push(key)}}catch(error){throw new Error('No se pudo enumerar el almacenamiento local: '+error.message)}
@@ -56,6 +56,13 @@ function mergeValue(key,currentText,incomingText){
   currentRows.forEach(x=>counts.set(signature(x),(counts.get(signature(x))||0)+1));
   for(const item of incomingRows){const sig=signature(item),n=(incomingCounts.get(sig)||0)+1;incomingCounts.set(sig,n);if(n>(counts.get(sig)||0))result.push(item)}
   return JSON.stringify(result);
+ }
+ if(key==='mc48-workday-v1'){
+  const normalize=value=>{if(Array.isArray(value)){if(value.some(x=>!plainObject(x)||typeof x.date!=='string'))throw new Error('El historial laboral contiene registros inválidos.');return value}if(plainObject(value))return Object.entries(value).map(([date,r])=>{if(!plainObject(r))throw new Error('El historial laboral contiene registros inválidos.');return {...r,date:r.date||date}});throw new Error('El historial laboral no tiene un formato compatible.')};
+  const currentRows=normalize(current),incomingRows=normalize(incoming),map=new Map();
+  for(const record of currentRows)map.set(record.date,record);
+  for(const record of incomingRows){const existing=map.get(record.date);map.set(record.date,existing?fillMissing(existing,record):record)}
+  return JSON.stringify([...map.values()].sort((a,b)=>a.date.localeCompare(b.date)));
  }
  if(ARRAY_KEYS.has(key)){
   if(!Array.isArray(current)||!Array.isArray(incoming))throw new Error('El historial '+key+' no contiene listas válidas.');
