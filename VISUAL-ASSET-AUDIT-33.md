@@ -239,3 +239,15 @@ Este resultado confirma que el catálogo tiene la estructura necesaria para comp
 ## Navegación — calendario de 84 días
 
 Se implementó una cuadrícula de 84 días, organizada en 12 semanas. Cada día abre su rutina mediante el renderizador existente. La pestaña «Notas» se renombró «Aviso» para describir correctamente su destino informativo. Cambios de código: `0bc2628` y `ba7f036`; prueba estática añadida en `c3d1bdf`. La consulta de CI para los commits no devolvió ejecuciones; no se declara prueba PASS ni validación en navegador. Rutinas y dosis permanecen intactas.
+
+
+## Revalidación de inventario en la rama de desarrollo — 26-12-2026
+
+- Rama: `premium-data-integrity-fixes-2026-12-26`.
+- Revisión recursiva del árbol Git de `main` y de la rama de desarrollo: **0 archivos raster** en ambas ramas; el único recurso gráfico es `icons/icon.svg`, que no es una guía de ejercicio.
+- El catálogo continúa con **33 fichas**, sin recursos de ejercicio que puedan asignarse con fidelidad.
+- GitHub Actions run **51931834545**, job **160562378765**, terminó `completed / success`. Pasaron el mapeo de 84 días, la comparación de preservación contra el baseline original, la auditoría de UI/JavaScript y el inventario técnico.
+- La auditoría exitosa confirma integridad de estructura y correspondencia de nombres; no convierte fichas pendientes en aprobadas.
+- Estado visual: **0 imágenes integradas, 0 imágenes aprobadas y 0 revisiones clínicas registradas**.
+- No se generaron imágenes ni se incorporaron recursos externos.
+- No se realizó una prueba visual real en navegador/Android.
