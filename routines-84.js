@@ -82,7 +82,7 @@
     else if(week<=6){mob=base4[dow];res=resistance[week-4][dow];}
     else {mob=base4[dow];res=resistance[2][dow];fun=functional[Math.min(week-7,2)][dow]||[];if(week>=10)mus=muscle[week-10][dow]||[];}
     const sections=[
-      '<div class="warning"><strong>Borrador de rutina:</strong> contenido organizado para consulta y revisión. No sustituye una valoración individual. No inicies ni progreses ejercicios nuevos sin confirmar que son apropiados para tus antecedentes y síntomas. Detén cualquier movimiento que provoque dolor creciente o síntomas nuevos.</div>',
+      '<div class="warning"><strong>Programa de 12 semanas:</strong> conserva los movimientos y las cantidades establecidas. No añadas ejercicios ni modifiques las dosis por tu cuenta. Si aparece dolor creciente o un síntoma nuevo, detén el movimiento y sigue las indicaciones de tu profesional.</div>',
       '<h3>Calentamiento</h3><p>'+warm[dow]+'</p>',
       '<h3>Movilidad, flexibilidad y coordinación</h3>'+list(mob)
     ];
