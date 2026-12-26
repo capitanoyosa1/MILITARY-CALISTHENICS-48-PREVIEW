@@ -277,20 +277,23 @@ check('La carga inicial abre el día 1 y no un día fuera del programa', () => {
 });
 
 check('Los identificadores HTML estáticos son únicos', () => {
-  const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]);
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(ids.length, new Set(ids).size, 'Se encontraron IDs HTML duplicados');
 });
 check('Los cinco controles de navegación tienen nombres visibles y valores data-nav únicos', () => {
-  const nav = [...html.matchAll(/<button[^>]*data-nav="([^"]+)"[^>]*>([\\s\\S]*?)<\\/button>/g)];
+  const nav = [...html.matchAll(/<button[^>]*data-nav="([^"]+)"[^>]*>([\s\S]*?)<\/button>/g)];
   assert.equal(nav.length, 5);
   assert.equal(new Set(nav.map(match => match[1])).size, 5);
   for (const match of nav) assert.ok(match[2].replace(/<[^>]*>/g, '').trim(), 'Botón de navegación sin nombre visible');
 });
 check('Los controles de cambio y apertura del día tienen etiquetas visibles', () => {
   for (const [id, label] of [['openDay','Ver'],['prevDay','Anterior'],['nextDay','Siguiente']]) {
-    const match = html.match(new RegExp('<button[^>]*id="' + id + '"[^>]*>([\\\\s\\\\S]*?)<\\\\/button>'));
-    assert.ok(match, 'No existe el control ' + id);
-    assert.ok(match[1].replace(/<[^>]*>/g, '').includes(label), 'El control ' + id + ' no tiene texto identificable');
+    const start = html.indexOf('id="' + id + '"');
+    assert.ok(start >= 0, 'No existe el control ' + id);
+    const end = html.indexOf('</button>', start);
+    assert.ok(end > start, 'No se pudo leer el botón ' + id);
+    const button = html.slice(start, end);
+    assert.ok(button.replace(/<[^>]*>/g, '').includes(label), 'El control ' + id + ' no tiene texto identificable');
   }
 });
 process.stdout.write(JSON.stringify({ result: 'PASS', auditType: 'static-source-and-inline-js-syntax', checksPassed: checks.length, checks }, null, 2) + '\\n');
