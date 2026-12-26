@@ -17,6 +17,8 @@ jobs:
           node-version: 22
       - name: Run 84-day mapping audit
         run: node tests/guide-mapping-audit.js
+      - name: Compare all 84 routines with original main baseline
+        run: node tests/routine-preservation-audit.js
       - name: Run guide UI and inline JavaScript audit
         run: node tests/guide-ui-audit.js
       - name: Inventory technical completeness of 33 guide fichas
