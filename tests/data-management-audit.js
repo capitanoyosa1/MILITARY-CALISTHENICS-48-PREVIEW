@@ -16,7 +16,13 @@ function load(store){
  const api=load(store),snap=api.snapshot();
  assert.equal(snap.format,'MC48_BACKUP');
  assert.equal(snap.keys,8);
- assert.equal(snap.data['mc48-profile-v2'],'{"weight":87}');\n assert.ok(snap.data['mc48-food-extra-v1']);\n assert.ok(snap.data['mc48-daily-check-v1']);\n assert.ok(snap.data['mc48-medical-v1']);\n assert.ok(snap.data['mc48-workday-v1']);\n assert.ok(snap.data['mc48-week-notes-v1']);\n assert.ok(snap.data['mc48-approved-moves-v1']);
+ assert.equal(snap.data['mc48-profile-v2'],'{"weight":87}');
+ assert.ok(snap.data['mc48-food-extra-v1']);
+ assert.ok(snap.data['mc48-daily-check-v1']);
+ assert.ok(snap.data['mc48-medical-v1']);
+ assert.ok(snap.data['mc48-workday-v1']);
+ assert.ok(snap.data['mc48-week-notes-v1']);
+ assert.ok(snap.data['mc48-approved-moves-v1']);
 }
 {
  const backup={format:'MC48_BACKUP',version:1,data:{'mc48-profile-v2':'{"weight":87}','mc48-weekly-v2':'[]'}};
