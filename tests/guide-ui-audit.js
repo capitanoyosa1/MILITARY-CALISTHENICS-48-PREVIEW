@@ -205,29 +205,27 @@ check('Las tarjetas de ejercicios, dosis y avisos permiten ajustar y partir text
   assert.match(html, /\.accordion summary\{min-width:0;overflow-wrap:anywhere\}/);
 });
 
+
 check('Inicio restaura la vista de rutina y oculta calendario y biblioteca', () => {
-  const home = html.match(/else if\\(v==='home'\\)\\{([\\s\\S]*?)\\}else if\\(v==='notes'/);
-  assert.ok(home, 'No se encontró el controlador de Inicio');
-  assert.match(home[1], /guideLibrary'[\\s\\S]*?classList\\.add\\('hidden'\\)/);
-  assert.match(home[1], /calendarView'[\\s\\S]*?classList\\.add\\('hidden'\\)/);
-  assert.match(home[1], /routine'[\\s\\S]*?classList\\.remove\\('hidden'\\)/);
+  const home = html.slice(html.indexOf("else if(v==='home'){"), html.indexOf("else if(v==='notes'){"));
+  assert.ok(home.includes("guideLibrary').classList.add('hidden')"));
+  assert.ok(home.includes("calendarView').classList.add('hidden')"));
+  assert.ok(home.includes("routine').classList.remove('hidden')"));
 });
 check('Rutina y biblioteca ocultan las otras vistas principales antes de mostrarse', () => {
-  const routine = html.match(/function openRoutine\\(\\)\\{([\\s\\S]*?)\\}\\nfunction openCalendar/);
-  const guides = html.match(/function openGuides\\(\\)\\{([\\s\\S]*?)\\}\\nfunction showGuide/);
-  assert.ok(routine && guides, 'No se encontraron ambos controladores');
-  assert.match(routine[1], /guideLibrary'[\\s\\S]*?classList\\.add\\('hidden'\\)/);
-  assert.match(routine[1], /calendarView'[\\s\\S]*?classList\\.add\\('hidden'\\)/);
-  assert.match(routine[1], /routine'[\\s\\S]*?classList\\.remove\\('hidden'\\)/);
-  assert.match(guides[1], /calendarView'[\\s\\S]*?classList\\.add\\('hidden'\\)/);
-  assert.match(guides[1], /routine'[\\s\\S]*?classList\\.add\\('hidden'\\)/);
-  assert.match(guides[1], /guideLibrary'[\\s\\S]*?classList\\.remove\\('hidden'\\)/);
+  const routine = html.slice(html.indexOf('function openRoutine()'), html.indexOf('function openCalendar()'));
+  const guides = html.slice(html.indexOf('function openGuides()'), html.indexOf('function showGuide('));
+  assert.ok(routine.includes("guideLibrary').classList.add('hidden')"));
+  assert.ok(routine.includes("calendarView').classList.add('hidden')"));
+  assert.ok(routine.includes("routine').classList.remove('hidden')"));
+  assert.ok(guides.includes("calendarView').classList.add('hidden')"));
+  assert.ok(guides.includes("routine').classList.add('hidden')"));
+  assert.ok(guides.includes("box.classList.remove('hidden')"));
 });
 check('Abrir un día desde Ver restaura la rutina y oculta la biblioteca', () => {
-  const handler = html.match(/getElementById\\('openDay'\\)\\.addEventListener\\('click',\\(\\)=>\\{([\\s\\S]*?)\\}\\);/);
-  assert.ok(handler, 'No se encontró el botón Ver');
-  assert.match(handler[1], /guideLibrary'[\\s\\S]*?classList\\.add\\('hidden'\\)/);
-  assert.match(handler[1], /routine'[\\s\\S]*?classList\\.remove\\('hidden'\\)/);
-  assert.match(handler[1], /show\\(select\\.value\\)/);
+  const handler = html.slice(html.indexOf("getElementById('openDay')"), html.indexOf("document.getElementById('guideSearch')"));
+  assert.ok(handler.includes("guideLibrary').classList.add('hidden')"));
+  assert.ok(handler.includes("routine').classList.remove('hidden')"));
+  assert.ok(handler.includes("show(select.value)"));
 });
 \nprocess.stdout.write(JSON.stringify({ result: 'PASS', auditType: 'static-source-and-inline-js-syntax', checksPassed: checks.length, checks }, null, 2) + '\n');
