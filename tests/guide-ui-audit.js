@@ -148,15 +148,15 @@ check('El contenido de rutina se activa en la etapa correcta y no aparece antes'
   const day22 = render(22);
   const day43 = render(43);
   const day64 = render(64);
-  assert.doesNotMatch(day1, /<h3>Resistencia<\\/h3>/);
-  assert.doesNotMatch(day1, /<h3>Fuerza funcional<\\/h3>/);
-  assert.doesNotMatch(day1, /<h3>Trabajo muscular por grupos<\\/h3>/);
-  assert.match(day22, /<h3>Resistencia<\\/h3>/);
-  assert.doesNotMatch(day22, /<h3>Fuerza funcional<\\/h3>/);
-  assert.match(day43, /<h3>Resistencia<\\/h3>/);
-  assert.match(day43, /<h3>Fuerza funcional<\\/h3>/);
-  assert.doesNotMatch(day43, /<h3>Trabajo muscular por grupos<\\/h3>/);
-  assert.match(day64, /<h3>Trabajo muscular por grupos<\\/h3>/);
+  assert.doesNotMatch(day1, /<h3>Resistencia<\/h3>/);
+  assert.doesNotMatch(day1, /<h3>Fuerza funcional<\/h3>/);
+  assert.doesNotMatch(day1, /<h3>Trabajo muscular por grupos<\/h3>/);
+  assert.match(day22, /<h3>Resistencia<\/h3>/);
+  assert.doesNotMatch(day22, /<h3>Fuerza funcional<\/h3>/);
+  assert.match(day43, /<h3>Resistencia<\/h3>/);
+  assert.match(day43, /<h3>Fuerza funcional<\/h3>/);
+  assert.doesNotMatch(day43, /<h3>Trabajo muscular por grupos<\/h3>/);
+  assert.match(day64, /<h3>Trabajo muscular por grupos<\/h3>/);
 });
 check('El selector y el calendario de 84 días llaman al mismo renderizador de día', () => {
   assert.match(html, /select\.addEventListener\('change',\(\)=>show\(select\.value\)\)/);
