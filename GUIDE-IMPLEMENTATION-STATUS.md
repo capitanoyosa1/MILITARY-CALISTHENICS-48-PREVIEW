@@ -219,3 +219,15 @@ Esta rama es de desarrollo. No se ha hecho merge a `main` ni se ha desplegado la
 - Revisiones clínicas completas registradas: **0/33**. Estado de revisión: **Pendiente en 33/33**; no hay revisor ni fecha registrados.
 - La prueba informa los campos faltantes por ficha y comprueba estructura, identidad y estados; no inventa instrucciones ni cambia el catálogo.
 - Alcance: inventario de integridad documental, no evaluación clínica ni visual. No se han añadido imágenes, no se han aprobado fichas y no se han modificado rutinas ni dosis.
+
+
+## Revalidación de la interfaz y del inventario — CI PASS (25-12-2026)
+
+- Ejecución más reciente confirmada: GitHub Actions run **51881735725**, job **160402407972**, commit **ace033af389dc0d2b2303c3082f0894952849aa2**.
+- Workflow: `Audit 84-day guide mapping`; estado del run/job: `completed / success`.
+- Auditoría de correspondencia: **PASS**; 84 días, 33 fichas únicas utilizadas, 412 apariciones de rutina, 180 de calentamiento y 45 de resistencia; 637 apariciones y 0 correspondencias sin resolver.
+- Auditoría estática de interfaz: **PASS, 17/17 controles**. También se validó la sintaxis del JavaScript inline.
+- Inventario técnico: el test se ejecutó correctamente, pero el resultado de datos sigue siendo **PENDING-DATA-INVENTORY**: instrucciones 0/33, errores comunes 0/33, notas de seguridad 0/33, imágenes 0/33, textos alternativos 0/33 y revisiones clínicas completas 0/33.
+- Los 17 controles son comprobaciones estáticas de código y sintaxis; **no** constituyen una prueba real de interacción, diseño o visualización en navegador/Android.
+- No se modificaron rutinas ni dosis. No se incorporaron ni aprobaron imágenes. No se hizo merge a `main` ni se desplegó esta rama.
+- Enlace de evidencia: https://github.com/capitanoyosa1/MILITARY-CALISTHENICS-48-PREVIEW/actions/runs/51881735725
