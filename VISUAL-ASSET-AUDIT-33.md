@@ -234,3 +234,8 @@ Este resultado confirma que el catálogo tiene la estructura necesaria para comp
 - El inventario técnico continúa pendiente: 0/33 instrucciones, 0/33 errores comunes, 0/33 notas de seguridad, 0/33 imágenes, 0/33 textos alternativos y 0/33 revisiones clínicas completas.
 - No se puede considerar terminada ninguna guía visual ni declararse validada clínicamente. No se modificaron rutinas ni dosis.
 - Evidencia CI: https://github.com/capitanoyosa1/MILITARY-CALISTHENICS-48-PREVIEW/actions/runs/51881735725
+
+
+## Navegación — calendario de 84 días
+
+Se implementó una cuadrícula de 84 días, organizada en 12 semanas. Cada día abre su rutina mediante el renderizador existente. La pestaña «Notas» se renombró «Aviso» para describir correctamente su destino informativo. Cambios de código: `0bc2628` y `ba7f036`; prueba estática añadida en `c3d1bdf`. La consulta de CI para los commits no devolvió ejecuciones; no se declara prueba PASS ni validación en navegador. Rutinas y dosis permanecen intactas.
