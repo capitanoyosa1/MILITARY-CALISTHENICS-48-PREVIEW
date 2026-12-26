@@ -83,3 +83,48 @@ Se amplió la auditoría automatizada para que el próximo resultado PASS incluy
 - Commit: `953d8b6`.
 - Ejecución de Actions para este SHA: todavía no visible al consultar las ejecuciones asociadas al evento push.
 - La tabla de frecuencias queda pendiente de un resultado de CI que la publique en sus logs.
+
+
+## Frecuencia de uso — resultado CI verificado
+
+La ejecución **run 51845276020**, job **160285175604**, terminó `completed / success` en el commit `69fd2eeb7f3278ceca744d805463f5f636b9accb`. El script recorrió los 84 días y publicó el siguiente uso por ficha. Cada cifra es número de apariciones, no cantidad de repeticiones prescritas.
+
+| Movimiento | Rutina | Calentamiento | Resistencia | Total |
+|---|---:|---:|---:|---:|
+| Respiración tranquila | 0 | 60 | 0 | 60 |
+| Abrir y cerrar manos | 57 | 0 | 0 | 57 |
+| Flexión y extensión de codos | 56 | 0 | 0 | 56 |
+| Movilidad de hombros | 54 | 0 | 0 | 54 |
+| Bombeo de tobillos | 51 | 0 | 0 | 51 |
+| Movimiento alterno de brazos sentado | 0 | 0 | 45 | 45 |
+| Movilidad suave de hombros | 0 | 36 | 0 | 36 |
+| Movilidad suave de muñecas | 0 | 36 | 0 | 36 |
+| Movilidad suave de tobillos | 0 | 36 | 0 | 36 |
+| Marcha sentado | 25 | 0 | 0 | 25 |
+| Movilidad de dedos de los pies | 23 | 0 | 0 | 23 |
+| Extensión de rodilla | 19 | 0 | 0 | 19 |
+| Elevación de talones | 18 | 0 | 0 | 18 |
+| Movilidad de muñecas | 17 | 0 | 0 | 17 |
+| Elevación de puntas de pies | 12 | 0 | 0 | 12 |
+| Movilidad suave de codos | 0 | 12 | 0 | 12 |
+| Separación alterna de rodillas | 11 | 0 | 0 | 11 |
+| Flexión de codo con autorresistencia | 9 | 0 | 0 | 9 |
+| Retracción escapular | 9 | 0 | 0 | 9 |
+| Elevación alterna de talones sentado | 6 | 0 | 0 | 6 |
+| Extensión alterna de rodilla sentado | 6 | 0 | 0 | 6 |
+| Presión de palmas | 6 | 0 | 0 | 6 |
+| Extensión de codo suave | 5 | 0 | 0 | 5 |
+| Separación suave de codos | 5 | 0 | 0 | 5 |
+| Apretar y soltar manos | 3 | 0 | 0 | 3 |
+| Aproximación de rodillas | 3 | 0 | 0 | 3 |
+| Contracción abdominal suave | 3 | 0 | 0 | 3 |
+| Contracción de cuádriceps | 3 | 0 | 0 | 3 |
+| Contracción de glúteos sentado | 3 | 0 | 0 | 3 |
+| Elevación de puntas | 3 | 0 | 0 | 3 |
+| Presión de talón contra el suelo | 3 | 0 | 0 | 3 |
+| Extensión de codo suave con autorresistencia | 1 | 0 | 0 | 1 |
+| Movilidad controlada de hombros | 1 | 0 | 0 | 1 |
+
+**Totales de control:** 412 apariciones en rutinas + 180 en calentamientos + 45 en resistencia = **637 apariciones**. 33 fichas usadas, 0 correspondencias sin resolver. La salida es una auditoría textual; no aprueba técnicas ni ilustraciones.
+
+**Prioridad operativa derivada:** comenzar el trabajo visual por las fichas con mayor frecuencia, sin saltarse la definición de ejecución aprobada ni los criterios de revisión clínica. La frecuencia solo ordena el trabajo.
