@@ -159,3 +159,49 @@ Cada ficha necesita que el profesional que autorizó la rutina confirme:
 5. Si la secuencia requiere una o varias viñetas para mostrarla con fidelidad.
 
 Hasta contar con esos datos, la ficha permanece pendiente y la aplicación no debe mostrar una ilustración como guía aprobada. Esta preparación no altera la rutina ni sus cantidades.
+
+
+## Fichas restantes — preparación documental (23 de 33)
+
+Se contrastaron las 23 fichas restantes con las cadenas de dosis disponibles en `routines-84.js`. Las dosis que aparecen a continuación son ejemplos de texto encontrado en el programa, no una técnica de ejecución ni una recomendación nueva. Cuando el nombre no aparece literalmente, se deja constancia para no completar la descripción por suposición.
+
+| ID | Movimiento | Uso auditado | Texto de dosis encontrado | Dato técnico pendiente antes de ilustrar |
+|---|---|---:|---|---|
+| `movilidad-dedos-pies` | Movilidad de dedos de los pies | 23 | 8, 10 o 12 | Posición del pie, dedos implicados, acción exacta y amplitud |
+| `extension-rodilla` | Extensión de rodilla | 19 | 5–7 por pierna | Posición inicial, apoyo, grado de extensión y retorno |
+| `elevacion-talones` | Elevación de talones | 18 | 10–14 | Posición (sentado/de pie), apoyo y recorrido |
+| `movilidad-munecas` | Movilidad de muñecas | 17 | 5–6 por sentido | Sentidos concretos, postura del antebrazo y amplitud |
+| `elevacion-puntas-pies` | Elevación de puntas de pies | 12 | 8–12 | Posición, apoyo, dirección y rango |
+| `separacion-alterna-rodillas` | Separación alterna de rodillas | 11 | 7–9 por lado | Posición del cuerpo, trayectoria, apoyo y rango |
+| `flexion-codo-autorresistencia` | Flexión de codo con autorresistencia | 9 | 5–6 por brazo | Mano que ofrece resistencia, ubicación del contacto y fuerza permitida |
+| `retraccion-escapular` | Retracción escapular | 9 | 8–12 | Posición de tronco/brazos, dirección y límite de retracción |
+| `elevacion-alterna-talones-sentado` | Elevación alterna de talones sentado | 6 | 8, 10 o 12 | Posición sentada, alternancia y recorrido |
+| `extension-alterna-rodilla-sentado` | Extensión alterna de rodilla sentado | 6 | 5, 7 u 8 por pierna | Posición de asiento, recorrido y límite de extensión |
+| `presion-palmas` | Presión de palmas | 6 | 3–4 series de 5–7 s | Posición de manos, dirección de presión y esfuerzo permitido |
+| `extension-codo-suave` | Extensión de codo suave | 5 | 5–7 por brazo | Posición del brazo, recorrido y diferencia frente a autorresistencia |
+| `separacion-suave-codos` | Separación suave de codos | 5 | 5–7 | Posición inicial, dirección, amplitud y si las manos permanecen en contacto |
+| `apretar-soltar-manos` | Apretar y soltar manos | 3 | 8, 10 o 12 | Posición de muñeca/dedos y nivel de presión |
+| `aproximacion-rodillas` | Aproximación de rodillas | 3 | 5–7 series de 5–6 s | Posición, superficie de contacto y esfuerzo permitido |
+| `contraccion-abdominal-suave` | Contracción abdominal suave | 3 | 5–7 series de 5–6 s | Instrucción exacta de activación, respiración y postura aprobada |
+| `contraccion-cuadriceps` | Contracción de cuádriceps | 3 | 5–7 series de 5–6 s por pierna | Posición, referencia de contracción y si hay movimiento visible |
+| `contraccion-gluteos-sentado` | Contracción de glúteos sentado | 3 | 5–7 series de 5–7 s | Posición sentada, activación y postura aprobada |
+| `elevacion-puntas` | Elevación de puntas | 3 | No aparece con ese nombre literal | Confirmar ejecución y dosis asociada; no asumir que es igual a “Elevación de puntas de pies” |
+| `presion-talon-suelo` | Presión de talón contra el suelo | 3 | 5–7 series de 5–6 s por pierna | Posición, ángulo de rodilla, punto de presión y esfuerzo permitido |
+| `extension-codo-autorresistencia` | Extensión de codo suave con autorresistencia | 1 | 5 por brazo | Mano que resiste, contacto, dirección y diferencia frente a extensión suave |
+| `movilidad-controlada-hombros` | Movilidad controlada de hombros | 1 | 8 | Trayectoria exacta, posición, amplitud y diferencia frente a movilidad simple |
+| `movilidad-suave-codos` | Movilidad suave de codos | 12 | El calentamiento incluye “codos 5” | Confirmar si es flexión-extensión u otra acción; el calentamiento no detalla el gesto |
+
+### Hallazgo de identidad que queda protegido
+
+El texto de rutina contiene “Elevación de puntas de pies”, mientras que el catálogo también tiene una ficha separada “Elevación de puntas”. No se puede deducir que ambas sean el mismo ejercicio ni asignarles una imagen común. La segunda ficha requiere aclaración de identidad y dosis antes de preparar su ilustración.
+
+### Resultado documental de las 33 fichas
+
+- 10 fichas prioritarias: documentadas en la sección anterior.
+- 23 fichas restantes: documentadas en esta sección.
+- Total: **33/33 fichas** tienen registrado qué datos faltan antes de crear o aprobar una ilustración.
+- Instrucciones de ejecución clínicamente confirmadas: **0/33** en el catálogo consultado.
+- Imágenes incorporadas/aprobadas: **0/0**.
+- Cambios en rutinas o dosis: **ninguno**.
+
+Esta fase completa la identificación de brechas documentales; no equivale a completar las guías visuales.
