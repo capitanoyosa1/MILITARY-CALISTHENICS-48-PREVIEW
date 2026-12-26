@@ -52,7 +52,7 @@ function mergeValue(key,currentText,incomingText){
  const current=JSON.parse(currentText),incoming=JSON.parse(incomingText);
  if(key==='mc48-food-extra-v1'){
   const normalize=value=>{if(Array.isArray(value)){if(value.some(x=>!plainObject(x)||typeof x.date!=='string'))throw new Error('El registro de alimentos extra contiene elementos inválidos.');return value}if(plainObject(value)){const rows=[];for(const [date,items] of Object.entries(value)){if(!Array.isArray(items)||items.some(x=>!plainObject(x)))throw new Error('El registro de alimentos extra contiene una fecha inválida.');for(const item of items)rows.push({...item,date:item.date||date})}return rows}throw new Error('El registro de alimentos extra no tiene un formato compatible.')};
-  const currentRows=normalize(current),incomingRows=normalize(incoming),signature=x=>JSON.stringify(x),counts=new Map(),incomingCounts=new Map(),result=currentRows.slice();
+  const currentRows=normalize(current),incomingRows=normalize(incoming),signature=x=>JSON.stringify(Object.keys(x).sort().reduce((out,key)=>(out[key]=x[key],out),{})),counts=new Map(),incomingCounts=new Map(),result=currentRows.slice();
   currentRows.forEach(x=>counts.set(signature(x),(counts.get(signature(x))||0)+1));
   for(const item of incomingRows){const sig=signature(item),n=(incomingCounts.get(sig)||0)+1;incomingCounts.set(sig,n);if(n>(counts.get(sig)||0))result.push(item)}
   return JSON.stringify(result);
