@@ -94,4 +94,22 @@ check('Las vistas de calendario, rutina y biblioteca se ocultan al cambiar de se
   assert.match(html, /function openGuides\(\)[\s\S]*?calendarView'[\s\S]*?classList\.add\('hidden'\)/);
 });
 
+check('El resumen diario no suma números de dosis como si fueran repeticiones', () => {
+  const routines = fs.readFileSync(path.join(__dirname, '..', 'routines-84.js'), 'utf8');
+  assert.match(routines, /mobilityMovements:mob\.length/);
+  assert.match(routines, /functionalMovements:fun\.length/);
+  assert.doesNotMatch(routines, /sumDose|matches\.reduce\(\(a,b\)=>a\+Number\(b\),0\)/);
+});
+check('La métrica de resistencia conserva segundos y no comparte escala gráfica con movimientos', () => {
+  const routines = fs.readFileSync(path.join(__dirname, '..', 'routines-84.js'), 'utf8');
+  assert.match(routines, /resistanceSeconds:res/);
+  assert.match(routines, /segundos programados/);
+  assert.match(routines, /movimientos indicados/);
+  assert.doesNotMatch(routines, /achievement-track|chartMax|value\/chartMax/);
+});
+check('La métrica de trabajo muscular cuenta ejercicios, sin sumar segundos ni series como repeticiones', () => {
+  const routines = fs.readFileSync(path.join(__dirname, '..', 'routines-84.js'), 'utf8');
+  assert.match(routines, /muscleExercises:mus\.length/);
+  assert.match(routines, /ejercicios indicados/);
+});
 process.stdout.write(JSON.stringify({ result: 'PASS', auditType: 'static-source-and-inline-js-syntax', checksPassed: checks.length, checks }, null, 2) + '\n');
