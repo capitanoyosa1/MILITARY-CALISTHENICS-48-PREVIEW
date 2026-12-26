@@ -153,3 +153,12 @@ Esta rama es de desarrollo. No se ha hecho merge a `main` ni se ha desplegado la
 - Resultado de reutilización: no existe ningún recurso visual de ejercicio en el árbol actual que pueda asignarse a las 33 fichas.
 - No se creó ni incorporó ninguna imagen, no se modificó ninguna asignación y no se alteró ninguna rutina.
 - Esta comprobación cubre el árbol completo de esta rama, no otras ramas ni archivos externos al repositorio.
+
+
+## Frecuencia de uso de las 33 fichas — CI PASS
+
+- Ejecución confirmada: run `51845276020`, job `160285175604`, commit `69fd2eeb7f3278ceca744d805463f5f636b9accb`; estado `completed / success`.
+- Resultado: 84 días auditados, 33 fichas distintas utilizadas, 412 apariciones en rutinas, 180 en calentamientos y 45 en resistencia; 0 correspondencias sin resolver.
+- Total: **637 apariciones** distribuidas entre las 33 fichas. La tabla detallada y ordenada por frecuencia está en `VISUAL-ASSET-AUDIT-33.md`.
+- La frecuencia permite priorizar el orden de preparación de recursos. No equivale a dosis/repeticiones, no valida la técnica clínica y no cambia el estado de ninguna ficha.
+- Estado visual no cambia: **0 imágenes integradas, 0 aprobadas, 0 revisiones clínicas registradas**. Rutinas y dosis intactas.
