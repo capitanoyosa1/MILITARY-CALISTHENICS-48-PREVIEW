@@ -191,4 +191,9 @@ check('El calendario conserva columnas táctiles de al menos 40 px en pantallas 
   assert.match(html, /\.calendar-grid\{[^}]*grid-template-columns:repeat\(7,minmax\(40px,1fr\)\)[^}]*overflow-x:auto/);
   assert.match(html, /\.calendar-day\{min-height:40px\}/);
 });
+
+check('La interfaz compacta adapta encabezado, paneles, selector y navegación a pantallas de hasta 380 px', () => {
+  assert.match(html, /@media\(max-width:380px\)\{[\s\S]*?\.shell\{padding-left:12px;padding-right:12px\}[\s\S]*?\.navinner\{gap:4px\}[\s\S]*?\.nav button\{min-width:0;[^}]*white-space:normal/);
+  assert.match(html, /\.dayselect\{padding:10px 7px;font-size:13px\}/);
+});
 process.stdout.write(JSON.stringify({ result: 'PASS', auditType: 'static-source-and-inline-js-syntax', checksPassed: checks.length, checks }, null, 2) + '\n');
