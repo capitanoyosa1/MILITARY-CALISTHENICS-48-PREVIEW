@@ -249,4 +249,30 @@ check('La navegación identifica la sección activa para tecnologías de asisten
   assert.ok(navBody.includes("setAttribute('aria-current','page')"));
   assert.ok(navBody.includes("removeAttribute('aria-current')"));
 });
+
+check('El selector diario contiene los 84 días y asigna la semana correcta', () => {
+  assert.match(html, /for\(let d=1;d<=84;d\+\+\)/);
+  assert.match(html, /o\.textContent='Día '\+d\+' · Semana '\+Math\.ceil\(d\/7\)/);
+});
+check('Al seleccionar un día del calendario se cierra el calendario, se muestra la rutina y se actualiza el día', () => {
+  const start = html.indexOf("grid.querySelectorAll('[data-calendar-day]')");
+  const end = html.indexOf('function ', start + 20);
+  const handler = html.slice(start, end > start ? end : start + 1000);
+  assert.ok(handler.includes("box.classList.add('hidden')"));
+  assert.ok(handler.includes("routine').classList.remove('hidden')"));
+  assert.ok(handler.includes("show(day)"));
+  assert.ok(handler.includes("setNav('routine')"));
+});
+check('La vista Aviso oculta las otras pantallas y marca su navegación activa', () => {
+  const start = html.indexOf("else if(v==='notes'){");
+  const end = html.indexOf("}", start);
+  const handler = html.slice(start, end + 1);
+  assert.ok(handler.includes("guideLibrary').classList.add('hidden')"));
+  assert.ok(handler.includes("calendarView').classList.add('hidden')"));
+  assert.ok(handler.includes("routine').classList.add('hidden')"));
+  assert.ok(handler.includes("setNav(v)"));
+});
+check('La carga inicial abre el día 1 y no un día fuera del programa', () => {
+  assert.match(html, /show\(1\);\s*\}\)\(\);/);
+});
 process.stdout.write(JSON.stringify({ result: 'PASS', auditType: 'static-source-and-inline-js-syntax', checksPassed: checks.length, checks }, null, 2) + '\\n');
