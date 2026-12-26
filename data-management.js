@@ -1,21 +1,17 @@
 (function(global){
 'use strict';
 const VERSION=1;
+const ARRAY_KEYS=new Set(['mc48-progress','mc48-weekly-v2']);
+const OBJECT_KEYS=new Set(['mc48-profile-v2','mc48-profile-v3','mc48-daily-check-v1','mc48-workday-v1','mc48-week-notes-v1','mc48-medical-v1','mc48-approved-moves-v1']);
 function keys(){
  const found=[];
- try{
-  for(let i=0;i<localStorage.length;i++){
-   const key=localStorage.key(i);
-   if(key&&key.startsWith('mc48-'))found.push(key);
-  }
- }catch(error){throw new Error('No se pudo enumerar el almacenamiento local: '+error.message)}
+ try{for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key&&key.startsWith('mc48-'))found.push(key)}}catch(error){throw new Error('No se pudo enumerar el almacenamiento local: '+error.message)}
  return [...new Set(found)].sort();
 }
 function snapshot(){
  const data={};
  for(const key of keys()){
-  let value;
-  try{value=localStorage.getItem(key)}catch(error){throw new Error('No se pudo leer '+key+'. La copia no se creó.')}
+  let value;try{value=localStorage.getItem(key)}catch(error){throw new Error('No se pudo leer '+key+'. La copia no se creó.')}
   if(typeof value!=='string')throw new Error('No se pudo leer '+key+'. La copia no se creó.');
   data[key]=value;
  }
@@ -32,32 +28,68 @@ function validate(payload){
  if(!payload||payload.format!=='MC48_BACKUP'||payload.version!==VERSION||!payload.data||typeof payload.data!=='object'||Array.isArray(payload.data))throw new Error('El archivo no es una copia MC48 compatible.');
  const entries=Object.entries(payload.data);
  if(!entries.length)throw new Error('La copia no contiene registros.');
+ if(entries.length>500)throw new Error('La copia contiene demasiadas claves.');
  for(const [key,value] of entries){
   if(!key.startsWith('mc48-')||typeof value!=='string'||value.length>5000000)throw new Error('La copia contiene una clave o un valor no válido.');
   try{JSON.parse(value)}catch(e){throw new Error('El registro '+key+' no contiene JSON válido. No se restauró ningún dato.')}
  }
  return entries;
 }
+function plainObject(value){return !!value&&typeof value==='object'&&!Array.isArray(value)}
+function fillMissing(current,incoming){
+ const result={...current};
+ for(const [key,value] of Object.entries(incoming)){
+  if(!Object.prototype.hasOwnProperty.call(result,key)||result[key]===null||result[key]==='')result[key]=value;
+  else if(plainObject(result[key])&&plainObject(value)){
+   const nested={...result[key]};
+   for(const [nestedKey,nestedValue] of Object.entries(value))if(!Object.prototype.hasOwnProperty.call(nested,nestedKey)||nested[nestedKey]===null||nested[nestedKey]==='')nested[nestedKey]=nestedValue;
+   result[key]=nested;
+  }
+ }
+ return result;
+}
+function mergeValue(key,currentText,incomingText){
+ const current=JSON.parse(currentText),incoming=JSON.parse(incomingText);
+ if(ARRAY_KEYS.has(key)){
+  if(!Array.isArray(current)||!Array.isArray(incoming))throw new Error('El historial '+key+' no contiene listas válidas.');
+  const map=new Map();
+  for(const record of current){if(!plainObject(record)||typeof record.date!=='string')throw new Error('El historial actual '+key+' contiene un registro inválido.');map.set(record.date,record)}
+  for(const record of incoming){
+   if(!plainObject(record)||typeof record.date!=='string')throw new Error('La copia '+key+' contiene un registro inválido.');
+   const existing=map.get(record.date);
+   map.set(record.date,existing?fillMissing(existing,record):record);
+  }
+  return JSON.stringify([...map.values()].sort((a,b)=>a.date.localeCompare(b.date)));
+ }
+ if(OBJECT_KEYS.has(key)){
+  if(!plainObject(current)||!plainObject(incoming))throw new Error('El registro '+key+' no contiene objetos válidos.');
+  return JSON.stringify(fillMissing(current,incoming));
+ }
+ return null;
+}
 function restoreText(textValue){
  let payload;try{payload=JSON.parse(textValue)}catch(e){throw new Error('El archivo no contiene JSON válido.')}
- const entries=validate(payload),added=[],skipped=[];
- // Two-phase validation above ensures malformed backups cannot partially write.
+ const entries=validate(payload),added=[],merged=[],skipped=[],planned=[];
+ for(const [key,value] of entries){
+  const current=localStorage.getItem(key);
+  if(current===null){planned.push({key,value,old:null});added.push(key);continue}
+  const combined=mergeValue(key,current,value);
+  if(combined!==null&&combined!==current){planned.push({key,value:combined,old:current});merged.push(key)}
+  else skipped.push(key);
+ }
+ const written=[];
  try{
-  for(const [key,value] of entries){
-   if(localStorage.getItem(key)===null){localStorage.setItem(key,value);added.push(key)}
-   else skipped.push(key);
+  for(const item of planned){
+   localStorage.setItem(item.key,item.value);
+   if(localStorage.getItem(item.key)!==item.value)throw new Error('No se pudo verificar '+item.key+'.');
+   written.push(item);
   }
  }catch(error){
-  for(const key of added){try{localStorage.removeItem(key)}catch(rollbackError){}}
-  throw new Error('Falló el almacenamiento. Se revirtieron las claves añadidas: '+error.message);
+  let rollbackFailed=false;
+  for(const item of written.reverse()){try{if(item.old===null)localStorage.removeItem(item.key);else localStorage.setItem(item.key,item.old)}catch(rollbackError){rollbackFailed=true}}
+  throw new Error(rollbackFailed?'Falló la restauración y no se pudo confirmar la reversión completa. Conserva el archivo de respaldo original.':'Falló el almacenamiento. Se revirtieron los cambios realizados: '+error.message);
  }
- return {added,skipped,sourceCreatedAt:payload.createdAt||null};
+ return {added,merged,skipped,sourceCreatedAt:payload.createdAt||null};
 }
-global.MC48Data={
- version:VERSION,
- keys,
- snapshot,
- download,
- restoreText
-};
+global.MC48Data={version:VERSION,keys,snapshot,download,restoreText};
 })(window);
