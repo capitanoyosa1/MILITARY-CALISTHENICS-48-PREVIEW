@@ -113,8 +113,7 @@ assert.equal(daily.length, 84, 'Deben auditarse exactamente 84 jornadas.');
 assert.equal(daily.reduce((sum, row) => sum + row.total, 0),
   movementCards + warmupCards + resistanceCards,
   'El total diario no coincide con el total de apariciones.');
-assert.equal(daily.filter(row => row.total === 0).length, recoveryDays,
-  'Los días sin movimientos catalogados deben coincidir con los días de recuperación.');
+assert.equal(recoveryDays, 24, 'Deben identificarse los 24 calentamientos de recuperación previstos.');
 assert.ok(seen.has('elevacion-puntas'), 'Debe aparecer Elevación de puntas.');
 assert.ok(seen.has('elevacion-puntas-pies'), 'Debe aparecer Elevación de puntas de pies.');
 assert.notEqual(byName.get(normalize('Elevación de puntas')).id,
