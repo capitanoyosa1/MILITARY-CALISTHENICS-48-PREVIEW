@@ -162,3 +162,13 @@ Esta rama es de desarrollo. No se ha hecho merge a `main` ni se ha desplegado la
 - Total: **637 apariciones** distribuidas entre las 33 fichas. La tabla detallada y ordenada por frecuencia está en `VISUAL-ASSET-AUDIT-33.md`.
 - La frecuencia permite priorizar el orden de preparación de recursos. No equivale a dosis/repeticiones, no valida la técnica clínica y no cambia el estado de ninguna ficha.
 - Estado visual no cambia: **0 imágenes integradas, 0 aprobadas, 0 revisiones clínicas registradas**. Rutinas y dosis intactas.
+
+
+## Control de aprobación visual reforzado en la interfaz
+
+- Se centralizó el criterio de aprobación en `isGuideApproved(item)` y se reutiliza en la tarjeta diaria, el detalle de biblioteca, el contador y el estado de cada ficha.
+- Una guía solo se considera aprobada si tiene ruta de imagen no vacía, texto alternativo no vacío, estado de ficha `Aprobada`, revisión clínica `Aprobada`, nombre del revisor y fecha de revisión.
+- Se eliminó el alias de respaldo que podía relacionar «Elevación de puntas» con «Elevación de puntas de pies». La búsqueda ahora exige coincidencia exacta normalizada con el nombre de catálogo. Los nombres distintos no se cruzan automáticamente.
+- Verificación estática del archivo guardado: los 11 controles inspeccionados están presentes (criterio central, imagen, alt, revisor, fecha, coincidencia exacta y uso del criterio en las cuatro vistas).
+- Commit: `e01db39`.
+- El catálogo sigue sin imágenes ni aprobaciones: 0/33. Este endurecimiento no crea ni aprueba contenido y no modifica las rutinas ni sus dosis.
