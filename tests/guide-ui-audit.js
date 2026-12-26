@@ -10,42 +10,42 @@ const checks = [];
 function check(name, fn) { fn(); checks.push(name); }
 
 check('Existe un script inline no vacío y su sintaxis es válida', () => {
-  const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
+  const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
     .map(match => match[1]).filter(source => source.trim());
   assert.ok(scripts.length > 0, 'No se encontró JavaScript inline');
   new vm.Script(scripts.at(-1), { filename: 'app-premium.html:inline-script.js' });
 });
 check('La aprobación exige ruta de imagen y texto alternativo', () => {
-  assert.match(html, /typeof item\.image==='string'&&item\.image\.trim\(\)/);
-  assert.match(html, /typeof item\.imageAlt==='string'&&item\.imageAlt\.trim\(\)/);
+  assert.match(html, /typeof item\\.image==='string'&&item\\.image\\.trim\\(\\)/);
+  assert.match(html, /typeof item\\.imageAlt==='string'&&item\\.imageAlt\\.trim\\(\\)/);
 });
 check('La aprobación exige estado de ficha y revisión clínica aprobados', () => {
-  assert.match(html, /item\.status==='Aprobada'/);
-  assert.match(html, /item\.clinicalReview\.status==='Aprobada'/);
+  assert.match(html, /item\\.status==='Aprobada'/);
+  assert.match(html, /item\\.clinicalReview\\.status==='Aprobada'/);
 });
 check('La aprobación exige revisor y fecha de revisión', () => {
-  assert.match(html, /item\.clinicalReview\.reviewer\.trim\(\)/);
-  assert.match(html, /item\.clinicalReview\.reviewDate\.trim\(\)/);
+  assert.match(html, /item\\.clinicalReview\\.reviewer\\.trim\\(\\)/);
+  assert.match(html, /item\\.clinicalReview\\.reviewDate\\.trim\\(\\)/);
 });
 check('Las tarjetas aplican la condición central de aprobación', () => {
-  assert.match(html, /const approved=isGuideApproved\(item\)/);
+  assert.match(html, /const approved=isGuideApproved\\(item\\)/);
 });
 check('El detalle individual aplica la condición central de aprobación', () => {
-  assert.match(html, /function showGuide\(id\)/);
-  assert.match(html, /const approved=isGuideApproved\(item\)/);
+  assert.match(html, /function showGuide\\(id\\)/);
+  assert.match(html, /const approved=isGuideApproved\\(item\\)/);
 });
 check('La biblioteca y sus etiquetas dependen de la aprobación real', () => {
-  assert.match(html, /all\.filter\(isGuideApproved\)/);
-  assert.match(html, /isGuideApproved\(x\)\?'Guía visual aprobada':'Ficha pendiente de aprobación'/);
+  assert.match(html, /all\\.filter\\(isGuideApproved\\)/);
+  assert.match(html, /isGuideApproved\\(x\\)\\?'Guía visual aprobada':'Ficha pendiente de aprobación'/);
 });
 check('La cobertura diaria cuenta únicamente fichas aprobadas', () => {
-  assert.match(html, /approvedCount=dayCards\.filter\(card=>[\s\S]*?isGuideApproved\(item\)/);
+  assert.match(html, /approvedCount=dayCards\\.filter\\(card=>[\\s\\S]*?isGuideApproved\\(item\\)/);
 });
 check('Los nombres se resuelven por coincidencia exacta normalizada', () => {
-  assert.match(html, /catalog\.find\(x=>normalizeMovementName\(x\.name\)===normalizedLabel\)/);
+  assert.match(html, /catalog\\.find\\(x=>normalizeMovementName\\(x\\.name\\)===normalizedLabel\\)/);
 });
 check('No queda alias cruzado entre los dos movimientos de elevación de puntas', () => {
-  assert.doesNotMatch(html, /const aliases\s*=/);
+  assert.doesNotMatch(html, /const aliases\\s*=/);
 });
 check('La dosis diaria se presenta separada del nombre y de la imagen', () => {
   assert.match(html, /Cantidad de hoy:/);
@@ -54,29 +54,27 @@ check('Las fichas pendientes no se presentan como instrucciones para ejercitarse
   assert.match(html, /No usar como instrucción de ejercicio/);
   assert.match(html, /No realices un movimiento basándote solo en una ficha pendiente/);
 });
-
-
 check('La biblioteca advierte explícitamente que una ficha pendiente no es una instrucción', () => {
-  assert.match(html, /id="guideLibraryNotice" role="status"/);
-  assert.match(html, /Una ficha pendiente no es una instrucción para realizar el ejercicio/);
+  assert.ok(html.includes('id="guideLibraryNotice" role="status"'));
+  assert.ok(html.includes('Una ficha pendiente no es una instrucción para realizar el ejercicio.'));
 });
 check('La biblioteca informa el total, las aprobadas y las pendientes desde el catálogo', () => {
-  assert.match(html, /all\\.length\\+' fichas catalogadas'/);
-  assert.match(html, /approved\\+' ilustraciones aprobadas'/);
-  assert.match(html, /\\(all\\.length-approved\\)\\+' pendientes'/);
+  assert.ok(html.includes("all.length+' fichas catalogadas'"));
+  assert.ok(html.includes("approved+' ilustraciones aprobadas'"));
+  assert.ok(html.includes("(all.length-approved)+' pendientes'"));
 });
 check('La búsqueda de biblioteca filtra por nombre y categoría', () => {
-  assert.match(html, /all\\.filter\\(x=>\\(x\\.name\\+' '\\+x\\.category\\)\\.toLowerCase\\(\\)\\.includes\\(term\\)\\)/);
-  assert.match(html, /Sin resultados\\./);
+  assert.ok(html.includes("all.filter(x=>(x.name+' '+x.category).toLowerCase().includes(term))"));
+  assert.ok(html.includes('Sin resultados.'));
 });
 check('El detalle distingue la ficha pendiente y no inventa revisor ni fecha', () => {
-  assert.match(html, /item\\.status\\|\\|'Pendiente'/);
-  assert.match(html, /'Sin registrar'/);
-  assert.match(html, /Revisor: /);
-  assert.match(html, /Fecha: /);
+  assert.ok(html.includes("item.status||'Pendiente'"));
+  assert.ok(html.includes("'Sin registrar'"));
+  assert.ok(html.includes('Revisor: '));
+  assert.ok(html.includes('Fecha: '));
 });
 check('La ficha pendiente mantiene el aviso de no usarla como instrucción', () => {
-  assert.match(html, /Pendiente de revisión y aprobación\\. No usar como instrucción de ejercicio\\./);
+  assert.ok(html.includes('Pendiente de revisión y aprobación. No usar como instrucción de ejercicio.'));
 });
 
-process.stdout.write(JSON.stringify({ result: 'PASS', auditType: 'static-source-and-inline-js-syntax', checksPassed: checks.length, checks }, null, 2) + '\n');
+process.stdout.write(JSON.stringify({ result: 'PASS', auditType: 'static-source-and-inline-js-syntax', checksPassed: checks.length, checks }, null, 2) + '\\n');
