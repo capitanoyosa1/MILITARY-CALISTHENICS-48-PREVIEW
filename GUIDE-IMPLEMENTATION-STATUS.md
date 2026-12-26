@@ -261,3 +261,12 @@ Esta rama es de desarrollo. No se ha hecho merge a `main` ni se ha desplegado la
 - Inventario recursivo de los árboles Git de `main` y de esta rama: **0 imágenes raster (PNG/JPG/JPEG/WEBP/GIF)**. El único SVG encontrado es `icons/icon.svg`, que es un icono y no representa ejercicios.
 - Las 33 fichas siguen sin imagen, texto alternativo, instrucciones de ejecución, errores comunes ni notas de seguridad aprobadas.
 - No se asignaron imágenes genéricas ni se inventaron instrucciones. Para completar esta parte se necesita localizar recursos visuales existentes aptos o contar con aprobación para producirlos, además de la revisión correspondiente.
+
+
+## Verificación posterior — 2026-12-26 (commit 7bc58fdb)
+
+- Pruebas Playwright del navegador: **10/10 aprobadas** (workflow run 51935140890, ejecución 49).
+- Auditoría de correspondencia de rutinas de 84 días: **aprobada** (workflow run 51935140987, ejecución 140).
+- Se corrigió únicamente la expectativa textual del test de respaldo JSON para que coincida con el mensaje actual de copia completa; no se modificó el comportamiento de los respaldos ni los datos del usuario.
+- Las 33 fichas de guía siguen sin ilustración asignada en el catálogo. Cuatro JPG están preparados fuera del repositorio, pero aún no se han incorporado al árbol Git ni verificado en la app. No se declaran integrados.
+- Sin despliegue, sin cambios en `main`, sin modificaciones de ejercicios ni dosis.
