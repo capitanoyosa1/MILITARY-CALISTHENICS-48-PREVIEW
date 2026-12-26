@@ -224,3 +224,13 @@ La auditoría automatizada **run 51880945444**, job **160399902150**, commit **0
 Las 33 fichas tienen ID, nombre y categoría; los 33 IDs y los 33 nombres normalizados son únicos. Las 33 revisiones clínicas siguen en estado `Pendiente`. El test lista por ID los campos ausentes de cada ficha en los logs de Actions.
 
 Este resultado confirma que el catálogo tiene la estructura necesaria para completar las guías, pero todavía no contiene instrucciones ni recursos aprobados. No se añadieron datos, imágenes ni aprobaciones; tampoco se modificaron rutinas o dosis.
+
+
+## Revalidación de CI — interfaz y estado técnico (25-12-2026)
+
+- Evidencia: run **51881735725**, job **160402407972**, commit **ace033af389dc0d2b2303c3082f0894952849aa2**; workflow y job `completed / success`.
+- La auditoría estática de interfaz pasó **17/17 controles**, incluida la sintaxis del JavaScript inline. Esto verifica condiciones y estructura del código, no la experiencia visual real en navegador ni Android.
+- La auditoría de correspondencia pasó para **84/84 días**, 33/33 fichas utilizadas y 637 apariciones; 0 nombres sin resolver.
+- El inventario técnico continúa pendiente: 0/33 instrucciones, 0/33 errores comunes, 0/33 notas de seguridad, 0/33 imágenes, 0/33 textos alternativos y 0/33 revisiones clínicas completas.
+- No se puede considerar terminada ninguna guía visual ni declararse validada clínicamente. No se modificaron rutinas ni dosis.
+- Evidencia CI: https://github.com/capitanoyosa1/MILITARY-CALISTHENICS-48-PREVIEW/actions/runs/51881735725
