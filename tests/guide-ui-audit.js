@@ -183,4 +183,7 @@ check('La navegación comunica la sección activa con aria-current y sincroniza 
 check('La navegación inferior ofrece un indicador de foco visible para teclado', () => {
   assert.match(html, /\.nav button:focus-visible\{outline:2px solid var\(--gold\);outline-offset:2px;border-radius:10px\}/);
 });
+check('Los botones de navegación inferior mantienen un área táctil mínima de 48 px', () => {
+  assert.match(html, /\.nav button\{flex:1;min-height:48px;/);
+});
 process.stdout.write(JSON.stringify({ result: 'PASS', auditType: 'static-source-and-inline-js-syntax', checksPassed: checks.length, checks }, null, 2) + '\n');
