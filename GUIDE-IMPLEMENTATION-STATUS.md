@@ -206,3 +206,16 @@ Esta rama es de desarrollo. No se ha hecho merge a `main` ni se ha desplegado la
 - Alcance: correspondencia textual, unicidad de identidad y frecuencia de uso. No certifica técnica de ejecución, indicación clínica ni calidad de futuras imágenes.
 - Commit de ampliación: `5afb3a4`; corrección de la condición de recuperación: `444fb19`.
 - Se mantiene el estado visual: **0 imágenes integradas y 0 aprobadas**. No se modificaron `routines-84.js`, las dosis ni las prescripciones de rutina. No se hizo merge a `main` ni se desplegó la rama.
+
+
+
+## Inventario técnico de las 33 fichas — CI PASS
+
+- Se añadió `tests/guide-technical-completeness-audit.js` y se integró al workflow `.github/workflows/guide-mapping-audit.yml`.
+- Ejecución confirmada: run **51880945444**, job **160399902150**, commit auditado **0d547d17837028b0b5539ac3bb0f6f14ef27334a**.
+- Estado del workflow/job: **completed / success**. La auditoría de correspondencia de 84 días y la auditoría de interfaz también finalizaron correctamente en esta ejecución.
+- Catálogo: **33 fichas**, **33 IDs únicos**, **33 nombres normalizados únicos**, **0 fichas sin identidad básica**.
+- Cobertura de campos: instrucciones `steps` **0/33**; errores comunes `commonErrors` **0/33**; notas de seguridad `safetyNotes` **0/33**; imagen `image` **0/33**; texto alternativo `imageAlt` **0/33**.
+- Revisiones clínicas completas registradas: **0/33**. Estado de revisión: **Pendiente en 33/33**; no hay revisor ni fecha registrados.
+- La prueba informa los campos faltantes por ficha y comprueba estructura, identidad y estados; no inventa instrucciones ni cambia el catálogo.
+- Alcance: inventario de integridad documental, no evaluación clínica ni visual. No se han añadido imágenes, no se han aprobado fichas y no se han modificado rutinas ni dosis.
