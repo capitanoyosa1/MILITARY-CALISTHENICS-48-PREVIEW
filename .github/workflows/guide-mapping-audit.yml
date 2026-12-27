@@ -1,7 +1,7 @@
 name: Audit 84-day guide mapping
 on:
   push:
-    branches: [premium-app-visual-redesign, premium-data-integrity-fixes-2026-12-26]
+    branches: [premium-app-visual-redesign, premium-data-integrity-fixes-2026-12-26, integrate-5-new-guides-2026-12-27]
   workflow_dispatch:
 permissions:
   contents: read
